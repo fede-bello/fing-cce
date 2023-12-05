@@ -1,4 +1,4 @@
 # Laboratorio CCE
 
-Trabajo de laboratorio del curso de Codigos para correccion de Errores
+Final project for the asignature of Error Correcting Codes
 
