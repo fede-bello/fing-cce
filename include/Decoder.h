@@ -1,5 +1,7 @@
 #include <iostream> 
 #include <string>
+#include <fstream>
+#include <vector>
 using namespace std; 
 #ifndef Deco
 #define Deco
@@ -17,20 +19,25 @@ class Decoder{
     private:
         int n, r;
         string symbolfile, erasfile;
+
+        vector<bool> readBlock(string filename);
     public:
         Decoder(int n, int r, string symbolfile, string erasfile);
 
-        array indicesBorraduraBloque(string nombreArchivo);
+        vector<bool> readBlockEraseFile();
 
-        array leerBloqueRecibido(string nombreArchivo);
+        vector<bool> readBlockSymbolFile();
+        // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
 
-        array calcularErasureLocatorPolynomial();
+        // array leerBloqueRecibido(string nombreArchivo);
 
-        array calcularSindrome(array bloqueRecibido);
+        // array calcularErasureLocatorPolynomial();
 
-        array calcularErrorLocatorPolynomial();
+        // array calcularSindrome(array bloqueRecibido);
+
+        // array calcularErrorLocatorPolynomial();
         
-        array calcularErrorEvaluatorPolynomial();
+        // array calcularErrorEvaluatorPolynomial();
         
 };
 
