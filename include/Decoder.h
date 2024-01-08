@@ -16,17 +16,24 @@ using namespace std;
 
 
 class Decoder{
-    private:
+    // metodos y variables que solo se pueden acceder desde dentro de la clase
+    private: 
         int n, r;
+        
+        int cantBloquesLeidos;
+
         string symbolfile, erasfile;
 
-        vector<bool> readBlock(string filename);
+        vector<char> readBlock(string filename, int n);
+    // metodos y variables que se pueden acceder de cualquier lado
     public:
         Decoder(int n, int r, string symbolfile, string erasfile);
 
-        vector<bool> readBlockEraseFile();
+        vector<char> readBlockTEMP(string filename);
 
-        vector<bool> readBlockSymbolFile();
+        vector<char> readBlockEraseFile();
+
+        vector<char> readBlockSymbolFile();
         // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
 
         // array leerBloqueRecibido(string nombreArchivo);

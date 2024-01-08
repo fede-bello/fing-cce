@@ -5,15 +5,18 @@ using namespace std;
 
 int main()
 {
-    string filename = "utils/misdatos.eras";
-    Decoder deco = Decoder(4, 0, filename, "xd" );
-    vector<bool> res = deco.readBlockTEMP(filename);
+    string filename = "temp";
+
+    Decoder deco = Decoder(5, 0, filename, "xd" );
+
+    vector<char> res = deco.readBlockTEMP(filename);
 
     cout<< "Holaaa" << endl;
     cout<< res.size() <<endl;
     for (unsigned i=0; i< res.size(); i++){
         cout << res[i];
     }
+    cout<<endl;
 
     return(0);
 }

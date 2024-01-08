@@ -3,19 +3,20 @@
 Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
     this->n = n;
     this->r = r;
+    this->cantBloquesLeidos = 0;
     this->symbolfile = symbolfile;
     this->erasfile = erasfile;
 }
 
-vector<bool>  Decoder::readBlock(string filename, int n){
-    // leer un bloque implica leer 
+vector<char>  Decoder::readBlock(string filename, int n){
+    // leer un bloque implica n simbolos, n simbolos son 2*n bytes
     std::ifstream file(filename, std::ios::binary);
     if (!file.is_open()) {
         std::cerr << "Error opening file " << filename << std::endl;
         return {};
     }
 
-    int bytesToRead =n;
+    int bytesToRead =2*n;
 
     std::vector<char> buffer(bytesToRead);
     file.read(buffer.data(), bytesToRead);
@@ -24,22 +25,25 @@ vector<bool>  Decoder::readBlock(string filename, int n){
         std::cerr << "Error reading from file " << filename << std::endl;
         return {};
     }
-
-    // Convert the bytes to bits and store in a vector<bool>
-    std::vector<bool> result;
-    for (int i = 0; i < bytesToRead; ++i) {
-        result.push_back((buffer[i / 8] >> (7 - i % 8)) & 1);
-    }
-
     file.close();
 
-    return result;
+    this->cantBloquesLeidos++;
+
+    return buffer;
 }
 
-vector<bool>  Decoder::readBlockTEMP(string filename){
-    return readBlock(filename);
+vector<char>  Decoder::readBlockTEMP(string filename){
+    return readBlock(filename, this->n);
 }
 
+
+vector<char> Decoder::readBlockEraseFile(){
+    return this->readBlock(this->erasfile, this->n/2);
+}
+
+vector<char> Decoder::readBlockSymbolFile(){
+    return this->readBlock(this->symbolfile, this->n);
+}
 
 
 
