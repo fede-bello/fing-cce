@@ -1,45 +1,56 @@
 #include <iostream>
 #include <string>
 #include "../include/Decoder.h"
+#include "../include/Calculator.h"
 using namespace std;
+
 
 int main()
 {
 
     Decoder deco = Decoder(4, 0, "utils/misdatos.ech", "utils/misdatos.eras");
 
-    
-    vector<int> res = deco.readIndexErasFile();
+    Calculator calc = Calculator(929);
 
-    cout<< "Indices Borraduras: ";
-    for (int value : res) {
-        std::cout << value << " ";
-    }
-    cout<<endl;
+    cout<< calc.Multiplication(1, 2) <<endl;
 
-    vector<short> symbols = deco.readBlockSymbolFile();
+    cout<< calc.Multiplication(100, 23) <<endl;
 
-    cout<< "Simbolos: ";
-    for (int value : symbols) {
-        std::cout << value << " ";
-    }
-    cout<<endl;
+    cout<< calc.Multiplication(0, 929) <<endl;
 
-    res = deco.readIndexErasFile();
+    cout<< calc.Multiplication(7, 928) <<endl;
+     
+    // vector<int> res = deco.readIndexErasFile();
 
-    cout<< "Indices Borraduras: ";
-    for (int value : res) {
-        std::cout << value << " ";
-    }
-    cout<<endl;
+    // cout<< "Indices Borraduras: ";
+    // for (int value : res) {
+    //     std::cout << value << " ";
+    // }
+    // cout<<endl;
 
-     symbols = deco.readBlockSymbolFile();
+    // vector<short> symbols = deco.readBlockSymbolFile();
 
-    cout<< "Simbolos: ";
-    for (int value : symbols) {
-        std::cout << value << " ";
-    }
-    cout<<endl;
+    // cout<< "Simbolos: ";
+    // for (int value : symbols) {
+    //     std::cout << value << " ";
+    // }
+    // cout<<endl;
+
+    // res = deco.readIndexErasFile();
+
+    // cout<< "Indices Borraduras: ";
+    // for (int value : res) {
+    //     std::cout << value << " ";
+    // }
+    // cout<<endl;
+
+    //  symbols = deco.readBlockSymbolFile();
+
+    // cout<< "Simbolos: ";
+    // for (int value : symbols) {
+    //     std::cout << value << " ";
+    // }
+    // cout<<endl;
 
     return(0);
 }
