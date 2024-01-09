@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "../include/Decoder.h"
 
 Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
@@ -8,7 +9,9 @@ Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
     this->erasfile = erasfile;
 }
 
-vector<char>  Decoder::readBlock(string filename, int n){
+// -------------------------- PRIVATE -------------------------- //
+
+vector<short>  Decoder::readBlock(const std::string &filename, const int n){        // LEE UN BLOQUE Y LO ALMACENA EN UN BUFFER
     // leer un bloque implica n simbolos, n simbolos son 2*n bytes
     std::ifstream file(filename, std::ios::binary);
     if (!file.is_open()) {
@@ -18,8 +21,11 @@ vector<char>  Decoder::readBlock(string filename, int n){
 
     int bytesToRead =2*n;
 
-    std::vector<char> buffer(bytesToRead);
-    file.read(buffer.data(), bytesToRead);
+    // Add offset to the read 
+    file.seekg(this->cantBloquesLeidos*bytesToRead, std::ios::beg);
+
+    std::vector<short> buffer(n);
+    file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
 
     if (file.gcount() < static_cast<std::streamsize>(bytesToRead)) {
         std::cerr << "Error reading from file " << filename << std::endl;
@@ -27,22 +33,50 @@ vector<char>  Decoder::readBlock(string filename, int n){
     }
     file.close();
 
-    this->cantBloquesLeidos++;
+    // Exchange byte order
+    std::transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
+        return (value << 8) | ((value >> 8) & 0xFF);
+    });
 
     return buffer;
 }
 
-vector<char>  Decoder::readBlockTEMP(string filename){
-    return readBlock(filename, this->n);
+vector<int> Decoder::findIndexErasures(const std::string &filename, const int n) {  // LEE UN BLOQUE Y DEVUELVE LOS INDICES DE BORRADURAS
+    vector<int> indices;
+
+    std::ifstream file(filename, std::ios::binary);
+
+    if (!file.is_open()) {
+        std::cerr << "Error al abrir el archivo: " << filename << std::endl;
+        return indices;  
+    }
+    int bytesToRead = n;
+    file.seekg(this->cantBloquesLeidos*bytesToRead, std::ios::beg);
+
+    char byte;
+    int index = 0;
+    while (file.read(&byte, 1) && (index<n)) {
+        if (byte == 1) {
+            indices.push_back(index);
+        }
+        index++;
+    }
+
+    file.close();
+
+    return indices;
 }
 
+// -------------------------- PUBLIC -------------------------- //
 
-vector<char> Decoder::readBlockEraseFile(){
-    return this->readBlock(this->erasfile, this->n/2);
+vector<short> Decoder::readBlockSymbolFile(){
+    vector<short> res = this->readBlock(this->symbolfile, this->n);
+    this->cantBloquesLeidos++;
+    return res;
 }
 
-vector<char> Decoder::readBlockSymbolFile(){
-    return this->readBlock(this->symbolfile, this->n);
+vector<int> Decoder::readIndexErasFile(){
+    return this->findIndexErasures(this->erasfile, this->n);
 }
 
 

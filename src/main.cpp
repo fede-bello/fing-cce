@@ -5,16 +5,39 @@ using namespace std;
 
 int main()
 {
-    string filename = "temp";
 
-    Decoder deco = Decoder(5, 0, filename, "xd" );
+    Decoder deco = Decoder(4, 0, "utils/misdatos.ech", "utils/misdatos.eras");
 
-    vector<char> res = deco.readBlockTEMP(filename);
+    
+    vector<int> res = deco.readIndexErasFile();
 
-    cout<< "Holaaa" << endl;
-    cout<< res.size() <<endl;
-    for (unsigned i=0; i< res.size(); i++){
-        cout << res[i];
+    cout<< "Indices Borraduras: ";
+    for (int value : res) {
+        std::cout << value << " ";
+    }
+    cout<<endl;
+
+    vector<short> symbols = deco.readBlockSymbolFile();
+
+    cout<< "Simbolos: ";
+    for (int value : symbols) {
+        std::cout << value << " ";
+    }
+    cout<<endl;
+
+    res = deco.readIndexErasFile();
+
+    cout<< "Indices Borraduras: ";
+    for (int value : res) {
+        std::cout << value << " ";
+    }
+    cout<<endl;
+
+     symbols = deco.readBlockSymbolFile();
+
+    cout<< "Simbolos: ";
+    for (int value : symbols) {
+        std::cout << value << " ";
     }
     cout<<endl;
 

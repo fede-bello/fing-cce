@@ -24,16 +24,20 @@ class Decoder{
 
         string symbolfile, erasfile;
 
-        vector<char> readBlock(string filename, int n);
+        vector<short> readBlock(const std::string &filename, const int n);
+
+        vector<int> findIndexErasures(const std::string &filename, const int n);
+
     // metodos y variables que se pueden acceder de cualquier lado
     public:
         Decoder(int n, int r, string symbolfile, string erasfile);
 
-        vector<char> readBlockTEMP(string filename);
+        // aca hay que siempre llamar primero a "readIndexErasFile" porque es el que NO incrementa la cantidad de bloques leidos
+        vector<short> readBlockSymbolFile();
 
-        vector<char> readBlockEraseFile();
+        vector<int> readIndexErasFile();
 
-        vector<char> readBlockSymbolFile();
+
         // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
 
         // array leerBloqueRecibido(string nombreArchivo);
