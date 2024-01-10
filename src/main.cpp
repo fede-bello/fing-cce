@@ -8,18 +8,17 @@ using namespace std;
 int main()
 {
 
-    Decoder deco = Decoder(4, 0, "utils/misdatos.ech", "utils/misdatos.eras");
+    Decoder deco = Decoder(5, 3,  "utils/misdatos.ech", "utils/misdatos.eras");
 
-    Calculator calc = Calculator(929);
 
-    cout<< calc.Multiplication(1, 2) <<endl;
+   
+    vector<short> caca = deco.calculateErasureLocatorPolynomial();
 
-    cout<< calc.Multiplication(100, 23) <<endl;
+    for (short value : caca) {
+        std::cout << value << " ";
+    }
 
-    cout<< calc.Multiplication(0, 929) <<endl;
 
-    cout<< calc.Multiplication(7, 928) <<endl;
-     
     // vector<int> res = deco.readIndexErasFile();
 
     // cout<< "Indices Borraduras: ";

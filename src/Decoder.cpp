@@ -1,13 +1,6 @@
 #include <algorithm>
 #include "../include/Decoder.h"
-
-Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
-    this->n = n;
-    this->r = r;
-    this->cantBloquesLeidos = 0;
-    this->symbolfile = symbolfile;
-    this->erasfile = erasfile;
-}
+#include "../include/Calculator.h"
 
 // -------------------------- PRIVATE -------------------------- //
 
@@ -69,6 +62,24 @@ vector<int> Decoder::findIndexErasures(const std::string &filename, const int n)
 
 // -------------------------- PUBLIC -------------------------- //
 
+Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
+    this->n = n;
+    this->r = r;
+    this->cantBloquesLeidos = 0;
+    this->symbolfile = symbolfile;
+    this->erasfile = erasfile;
+}
+
+Decoder::Decoder(int n, int r, int alpha ,int q,string symbolfile, string erasfile){
+    this->n = n;
+    this->r = r;
+    this->q = q;
+    this->alpha=alpha;
+    this->cantBloquesLeidos = 0;
+    this->symbolfile = symbolfile;
+    this->erasfile = erasfile;
+}
+
 vector<short> Decoder::readBlockSymbolFile(){
     vector<short> res = this->readBlock(this->symbolfile, this->n);
     this->cantBloquesLeidos++;
@@ -78,6 +89,48 @@ vector<short> Decoder::readBlockSymbolFile(){
 vector<int> Decoder::readIndexErasFile(){
     return this->findIndexErasures(this->erasfile, this->n);
 }
+
+vector<vector<short>> Decoder::parityCheckMatrix(){
+    vector<vector<short>> res;
+    for (int i = 0; i < this->r; i++){
+        vector<short> row;
+        for (int j = 0; j < this->n; j++){
+            row.push_back(gf929alog[((i+1)*j)%(this->q-1)]);
+        }
+        res.push_back(row);
+    }
+    return res;
+}
+
+
+// NO FUE PROBADA AUN
+vector<short> Decoder::calculateSyndromePolynomial(){
+    Calculator calc = Calculator(this->q);
+    vector<short> res;
+    vector<vector<short>> H = this->parityCheckMatrix();
+    vector<short> symbols = this->readBlockSymbolFile();
+    for (int i = 0; i < this->r; i++){
+        short sum = 0;
+        for (int j = 0; j < this->n; j++){
+            sum += calc.Multiplication(symbols[j],H[i][j]);
+        }
+        res.push_back(sum);
+    }
+    return res;
+}
+
+vector<short> Decoder::calculateErasureLocatorPolynomial(){
+    Calculator calc = Calculator(this->q);
+    vector<int> indices = this->readIndexErasFile();
+    indices = {0,928,927};
+    vector<short> res(1,1);
+    for (short indice : indices){
+        vector<short> aux = {calc.Subtract(0,gf929alog[indice]),1};
+        res = calc.PolyMultiplication(res, aux);
+    }
+    return res;
+}
+
 
 
 

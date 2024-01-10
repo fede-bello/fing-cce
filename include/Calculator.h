@@ -7,7 +7,6 @@ using namespace std;
 #ifndef Calc
 #define Calc
 
-
 class Calculator{
     private:
         int q = 929;
@@ -25,8 +24,9 @@ class Calculator{
 
         short Inverse(int num);
 
-        short Division(int num1, int num2);   
+        short Division(int num1, int num2);
 
+        vector<short> PolyMultiplication(vector<short> poly1, vector<short> poly2);
 };
 
 

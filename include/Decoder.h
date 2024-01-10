@@ -2,6 +2,7 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include "Calculator.h"
 using namespace std; 
 #ifndef Deco
 #define Deco
@@ -19,6 +20,10 @@ class Decoder{
     // metodos y variables que solo se pueden acceder desde dentro de la clase
     private: 
         int n, r;
+
+        int q=929;
+
+        int alpha=3;
         
         int cantBloquesLeidos;
 
@@ -32,10 +37,18 @@ class Decoder{
     public:
         Decoder(int n, int r, string symbolfile, string erasfile);
 
+        Decoder(int n, int r, int alpha, int q, string symbolfile, string erasfile);
+
         // aca hay que siempre llamar primero a "readIndexErasFile" porque es el que NO incrementa la cantidad de bloques leidos
         vector<short> readBlockSymbolFile();
 
         vector<int> readIndexErasFile();
+
+        vector<vector<short>> parityCheckMatrix();
+
+        vector<short> calculateSyndromePolynomial();
+
+        vector<short> calculateErasureLocatorPolynomial();
 
 
         // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
