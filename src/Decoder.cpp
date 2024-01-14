@@ -4,47 +4,47 @@
 
 // -------------------------- PRIVATE -------------------------- //
 
-vector<short>  Decoder::readBlock(const std::string &filename, const int n){        // LEE UN BLOQUE Y LO ALMACENA EN UN BUFFER
+vector<short>  Decoder::readBlock(const  string &filename, const int n){        // LEE UN BLOQUE Y LO ALMACENA EN UN BUFFER
     // leer un bloque implica n simbolos, n simbolos son 2*n bytes
-    std::ifstream file(filename, std::ios::binary);
+     ifstream file(filename,  ios::binary);
     if (!file.is_open()) {
-        std::cerr << "Error opening file " << filename << std::endl;
+         cerr << "Error opening file " << filename <<  endl;
         return {};
     }
 
     int bytesToRead =2*n;
 
     // Add offset to the read 
-    file.seekg(this->cantBloquesLeidos*bytesToRead, std::ios::beg);
+    file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
-    std::vector<short> buffer(n);
+     vector<short> buffer(n);
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
 
-    if (file.gcount() < static_cast<std::streamsize>(bytesToRead)) {
-        std::cerr << "Error reading from file " << filename << std::endl;
+    if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
+         cerr << "Error reading from file " << filename <<  endl;
         return {};
     }
     file.close();
 
     // Exchange byte order
-    std::transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
+     transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
         return (value << 8) | ((value >> 8) & 0xFF);
     });
 
     return buffer;
 }
 
-vector<int> Decoder::findIndexErasures(const std::string &filename, const int n) {  // LEE UN BLOQUE Y DEVUELVE LOS INDICES DE BORRADURAS
+vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  // LEE UN BLOQUE Y DEVUELVE LOS INDICES DE BORRADURAS
     vector<int> indices;
 
-    std::ifstream file(filename, std::ios::binary);
+     ifstream file(filename,  ios::binary);
 
     if (!file.is_open()) {
-        std::cerr << "Error al abrir el archivo: " << filename << std::endl;
+         cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
     int bytesToRead = n;
-    file.seekg(this->cantBloquesLeidos*bytesToRead, std::ios::beg);
+    file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
     char byte;
     int index = 0;
@@ -68,6 +68,10 @@ Decoder::Decoder(int n, int r, string symbolfile, string erasfile){
     this->cantBloquesLeidos = 0;
     this->symbolfile = symbolfile;
     this->erasfile = erasfile;
+    for (int i = 0; i < this->r; i++){
+        this->xr.push_back(0);
+    }
+    this->xr.push_back(1);
 }
 
 Decoder::Decoder(int n, int r, int alpha ,int q,string symbolfile, string erasfile){
@@ -78,6 +82,10 @@ Decoder::Decoder(int n, int r, int alpha ,int q,string symbolfile, string erasfi
     this->cantBloquesLeidos = 0;
     this->symbolfile = symbolfile;
     this->erasfile = erasfile;
+    for (int i = 0; i < this->r; i++){
+        this->xr.push_back(0);
+    }
+    this->xr.push_back(1);
 }
 
 vector<short> Decoder::readBlockSymbolFile(){
@@ -135,13 +143,39 @@ vector<short> Decoder::calculateErasureLocatorPolynomial(){
 }
 
 bool Decoder::isUncorrectable(vector<int> indexErasures){
-    return (int)indexErasures.size() > this->r;
+    this->rho = (int)indexErasures.size();
+    return this->rho > this->r;
 }
 
 vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial){
     Calculator calc = Calculator(this->q);
+
     vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
 
-    return res;
+    return calc.PolyDivision(res, this->xr).second;
+}
+
+pair< vector<short>,  vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
+    double stop = (this->r + this->rho) / 2.0;
+    Calculator calc = Calculator(this->q);
+    vector<short> r0 = poly1;
+    vector<short> r1 = poly2;
+    vector<short> t0 = {0};
+    vector<short> t1 = {1};
+
+    while (r1.size() - 1 < stop && stop < r0.size() - 1) {
+         vector<short> quotient = calc.PolyDivision(r0, r1).first;
+         vector<short> temp = r0;
+
+        r0 = r1;
+        r1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, r1));
+
+        temp = t0;
+        t0 = t1;
+        t1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, t1));
+    }
+    return make_pair(t1,r1);
+    // esta linea seria si supieramos que es el c ese
+    // return  make_pair(calc.PolyMultiplication(t1, c), calc.PolyMultiplication(r1, c));
 }
 

@@ -79,3 +79,30 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
     return std::make_pair(quotient, remainder);
 }
 
+std::vector<short> Calculator::PolySubtraction(vector<short> poly1, vector<short> poly2) {
+    size_t maxDegree = std::max(poly1.size(), poly2.size());
+
+    // Make the polynomials have the same size
+    std::vector<short> paddedPoly1(maxDegree, 0);
+    std::vector<short> paddedPoly2(maxDegree, 0);
+
+    for (size_t i = 0; i < poly1.size(); ++i) {
+        paddedPoly1[i] = poly1[i];
+    }
+
+    for (size_t i = 0; i < poly2.size(); ++i) {
+        paddedPoly2[i] = poly2[i];
+    }
+
+    std::vector<short> result(maxDegree);
+    for (size_t i = 0; i < maxDegree; ++i) {
+        result[i] = paddedPoly1[i] - paddedPoly2[i];
+    }
+
+    // Remove leading zeros in the result
+    while (!result.empty() && result.back() == 0) {
+        result.pop_back();
+    }
+
+    return result;
+}

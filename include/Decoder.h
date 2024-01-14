@@ -23,11 +23,15 @@ class Decoder{
 
         int q=929;
 
+        int rho;
+
         int alpha=3;
         
         int cantBloquesLeidos;
 
         string symbolfile, erasfile;
+
+        vector<short> xr;
 
         vector<short> readBlock(const std::string &filename, const int n);
 
@@ -53,6 +57,8 @@ class Decoder{
         bool isUncorrectable(vector<int> indexErasures);
 
         vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
+
+        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> a, vector<short> b);
 
         // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
 
