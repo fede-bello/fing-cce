@@ -35,4 +35,47 @@ vector<short> Calculator::PolyMultiplication(vector<short> poly1, vector<short> 
     return res;
 }
 
+std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vector<short> numerator, vector<short> denominator) {
+    std::vector<short> quotient, remainder;
+
+    // Remove the leading zeros in the denominator (just in case, it shouldnt happen)
+    while (!denominator.empty() && denominator.back() == 0) {
+        denominator.pop_back();
+    }
+
+    if (denominator.empty() || denominator[denominator.size()-1]==0) {
+        std::cerr << "Error: Division by zero!" << std::endl;
+        return std::make_pair(quotient, remainder);
+    }
+
+    int numDegree = numerator.size() - 1;
+    int denDegree = denominator.size() - 1;
+    remainder = numerator;
+
+    if (numDegree < denDegree) {
+        quotient.push_back(0);
+        return std::make_pair(quotient, numerator);
+    }
+
+    quotient.resize(numDegree - denDegree + 1, 0);
+
+
+    // Perform division
+    for (int i = numDegree; i >= denDegree; --i) {
+        int term = remainder[i] / denominator[denDegree];
+
+        quotient[i - denDegree] = term;
+
+        for (int j = 0; j <= denDegree; ++j) {
+            remainder[i - j] -= term * denominator[denDegree - j];
+        }
+    }
+
+    // Remove extra zeros
+    while (remainder.size()!=1 && remainder.back() == 0) {
+        remainder.pop_back();
+    }
+
+    return std::make_pair(quotient, remainder);
+}
 

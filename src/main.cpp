@@ -9,43 +9,24 @@ int main()
 {
 
     Decoder deco = Decoder(5, 3, "utils/misdatos.ech", "utils/misdatos.eras");   
-    vector<short> caca = deco.calculateErasureLocatorPolynomial();
+    Calculator calc = Calculator(929);
 
-    for (short value : caca) {
-        std::cout << value << " ";
-    }    
 
-    // vector<int> res = deco.readIndexErasFile();
 
-    // cout<< "Indices Borraduras: ";
-    // for (int value : res) {
-    //     std::cout << value << " ";
-    // }
-    // cout<<endl;
+        // Example usage
+    std::vector<short> numerator = {1,1,1};   // 4 - 3x^2 + 6x^3 + 2x^4
+    std::vector<short> denominator = {1};            // 2 + x
 
-    // vector<short> symbols = deco.readBlockSymbolFile();
+    auto result = calc.PolyDivision(numerator, denominator);
 
-    // cout<< "Simbolos: ";
-    // for (int value : symbols) {
-    //     std::cout << value << " ";
-    // }
-    // cout<<endl;
-
-    // res = deco.readIndexErasFile();
-
-    // cout<< "Indices Borraduras: ";
-    // for (int value : res) {
-    //     std::cout << value << " ";
-    // }
-    // cout<<endl;
-
-    //  symbols = deco.readBlockSymbolFile();
-
-    // cout<< "Simbolos: ";
-    // for (int value : symbols) {
-    //     std::cout << value << " ";
-    // }
-    // cout<<endl;
-
-    return(0);
+    std::cout << "Quotient: ";
+    for (auto i : result.first) {
+        std::cout << i << " ";
+    }   
+    cout<<endl;
+    cout<<"Remainder: " ;
+    for (auto i : result.second) {
+        std::cout << i << " ";
+    }
+    cout<<endl;
 }

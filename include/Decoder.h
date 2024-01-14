@@ -50,6 +50,9 @@ class Decoder{
 
         vector<short> calculateErasureLocatorPolynomial();
 
+        bool isUncorrectable(vector<int> indexErasures);
+
+        vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
 
         // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
 

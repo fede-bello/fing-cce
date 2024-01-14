@@ -134,6 +134,14 @@ vector<short> Decoder::calculateErasureLocatorPolynomial(){
     return res;
 }
 
+bool Decoder::isUncorrectable(vector<int> indexErasures){
+    return (int)indexErasures.size() > this->r;
+}
 
+vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial){
+    Calculator calc = Calculator(this->q);
+    vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
 
+    return res;
+}
 

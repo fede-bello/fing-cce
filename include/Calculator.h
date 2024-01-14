@@ -2,6 +2,7 @@
 #include <string>
 #include <fstream>
 #include <vector>
+#include <tuple>
 #include "gf929tables.h"
 using namespace std; 
 #ifndef Calc
@@ -27,6 +28,10 @@ class Calculator{
         short Division(int num1, int num2);
 
         vector<short> PolyMultiplication(vector<short> poly1, vector<short> poly2);
+
+        // first entry is the quotient and the second entry is the remainder
+        pair<vector<short>, vector<short>> PolyDivision(vector<short> dividend, vector<short> divisor);
+
 };
 
 
