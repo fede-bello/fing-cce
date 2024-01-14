@@ -8,16 +8,12 @@ using namespace std;
 int main()
 {
 
-    Decoder deco = Decoder(5, 3,  "utils/misdatos.ech", "utils/misdatos.eras");
-
-
-   
+    Decoder deco = Decoder(5, 3, "utils/misdatos.ech", "utils/misdatos.eras");   
     vector<short> caca = deco.calculateErasureLocatorPolynomial();
 
     for (short value : caca) {
         std::cout << value << " ";
-    }
-
+    }    
 
     // vector<int> res = deco.readIndexErasFile();
 

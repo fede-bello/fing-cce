@@ -102,32 +102,35 @@ vector<vector<short>> Decoder::parityCheckMatrix(){
     return res;
 }
 
+// CONVENCION PARA LOS POLINOMIOS: POLINOMIO[0] ES EL TERMINO DE MENOR ORDEN (INDEPENDIENTE) //
 
 // NO FUE PROBADA AUN
-vector<short> Decoder::calculateSyndromePolynomial(){
-    Calculator calc = Calculator(this->q);
+vector<short> Decoder::calculateSyndromePolynomial(){       
+    Calculator calc = Calculator(this->q);                  
     vector<short> res;
     vector<vector<short>> H = this->parityCheckMatrix();
     vector<short> symbols = this->readBlockSymbolFile();
-    for (int i = 0; i < this->r; i++){
+    
+    for (int i = 0; i < this->r; i++){      // Calcula el producto Matricial entre H e y //
         short sum = 0;
         for (int j = 0; j < this->n; j++){
             sum += calc.Multiplication(symbols[j],H[i][j]);
         }
         res.push_back(sum);
     }
+    
     return res;
 }
 
 vector<short> Decoder::calculateErasureLocatorPolynomial(){
     Calculator calc = Calculator(this->q);
     vector<int> indices = this->readIndexErasFile();
-    indices = {0,928,927};
-    vector<short> res(1,1);
+    vector<short> res(1,1);     // Se inicializa el polonomio en 1 
     for (short indice : indices){
-        vector<short> aux = {calc.Subtract(0,gf929alog[indice]),1};
+        vector<short> aux = {1, calc.Subtract(0,gf929alog[indice])};
         res = calc.PolyMultiplication(res, aux);
     }
+ 
     return res;
 }
 
