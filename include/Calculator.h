@@ -29,6 +29,11 @@ class Calculator{
 
         vector<short> PolyMultiplication(vector<short> poly1, vector<short> poly2);
 
+
+        short EvaluatePolyWithNonZero(vector<short> poly, short i);
+
+        vector<short> PolyDerivative(vector<short> poly);
+
         // first entry is the quotient and the second entry is the remainder
         pair<vector<short>, vector<short>> PolyDivision(vector<short> dividend, vector<short> divisor);
 

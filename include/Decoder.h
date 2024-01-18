@@ -62,8 +62,13 @@ class Decoder{
 
         vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
 
-        vector<short> ChienSearch(vector<short> errorLocatorPoly);
+        pair<vector<short>,vector<short>> ChienSearch(vector<short> errorLocatorPoly);
         
+        vector<short> ForneyAlgorithm(vector<short> errorLocatorPolyRoots,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
+
+        vector<short> CalculateErrorLocations(vector<short> rootsIndexes);
+
+        vector<short> Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues);
 };
 
 #endif

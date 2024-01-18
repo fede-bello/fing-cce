@@ -18,7 +18,7 @@ short Calculator::Inverse(int num){
 
 short Calculator::Division(int num1, int num2){
     if (num2 == 0){
-        cout<<"No se puede dividir por 0"<<endl;
+        // cout<<"No se puede dividir por 0"<<endl;
         return 0;
         // agregar exception
     }
@@ -31,6 +31,23 @@ vector<short> Calculator::PolyMultiplication(vector<short> poly1, vector<short> 
         for (long unsigned int j = 0; j < poly2.size(); j++){
             res[i+j] = Add(res[i+j], Multiplication(poly1[i], poly2[j]));
         }
+    }
+    return res;
+}
+
+short Calculator::EvaluatePolyWithNonZero(vector<short> poly, short i){
+                                                // i its the i from alpha^i, therefore we can make use of the table
+    short res = 0;
+    for (long unsigned int j = 0; j < poly.size(); j++){
+        res = Add(res, Multiplication(poly[i],gf929alog[Multiplication(i,j)]));
+    }
+    return res;
+}
+
+vector<short> Calculator::PolyDerivative(vector<short> poly){
+    vector<short> res(poly.size()-1);
+    for (long unsigned int i = 1; i < poly.size(); i++){
+        res[i-1] = Multiplication(i, poly[i]);
     }
     return res;
 }
