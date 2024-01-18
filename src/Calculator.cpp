@@ -62,12 +62,12 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
 
     // Perform division
     for (int i = numDegree; i >= denDegree; --i) {
-        int term = remainder[i] / denominator[denDegree];
+        int term = Division(remainder[i], denominator[denDegree]);
 
         quotient[i - denDegree] = term;
 
         for (int j = 0; j <= denDegree; ++j) {
-            remainder[i - j] -= term * denominator[denDegree - j];
+            remainder[i - j] = Subtract(remainder[i-j],Multiplication(term,denominator[denDegree - j]));
         }
     }
 
@@ -80,11 +80,11 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
 }
 
 std::vector<short> Calculator::PolySubtraction(vector<short> poly1, vector<short> poly2) {
-    size_t maxDegree = std::max(poly1.size(), poly2.size());
+    size_t maxDegree = std::max(poly1.size()-1, poly2.size()-1);
 
     // Make the polynomials have the same size
-    std::vector<short> paddedPoly1(maxDegree, 0);
-    std::vector<short> paddedPoly2(maxDegree, 0);
+    std::vector<short> paddedPoly1(maxDegree+1, 0);
+    std::vector<short> paddedPoly2(maxDegree+1, 0);
 
     for (size_t i = 0; i < poly1.size(); ++i) {
         paddedPoly1[i] = poly1[i];
@@ -94,9 +94,9 @@ std::vector<short> Calculator::PolySubtraction(vector<short> poly1, vector<short
         paddedPoly2[i] = poly2[i];
     }
 
-    std::vector<short> result(maxDegree);
-    for (size_t i = 0; i < maxDegree; ++i) {
-        result[i] = paddedPoly1[i] - paddedPoly2[i];
+    std::vector<short> result(maxDegree+1);
+    for (size_t i = 0; i < maxDegree+1; ++i) {
+        result[i] = Subtract(paddedPoly1[i], paddedPoly2[i]);
     }
 
     // Remove leading zeros in the result

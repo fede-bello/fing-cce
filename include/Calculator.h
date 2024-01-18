@@ -33,6 +33,7 @@ class Calculator{
         pair<vector<short>, vector<short>> PolyDivision(vector<short> dividend, vector<short> divisor);
 
         vector<short> PolySubtraction(vector<short> poly1, vector<short> poly2);
+        
 
 };
 

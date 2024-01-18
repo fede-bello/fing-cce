@@ -10,23 +10,19 @@ int main()
 
     Decoder deco = Decoder(5, 3, "utils/misdatos.ech", "utils/misdatos.eras");   
     Calculator calc = Calculator(929);
+    calc.Add(1,1);
 
 
 
         // Example usage
-    std::vector<short> numerator = {1,1,1};   // 4 - 3x^2 + 6x^3 + 2x^4
-    std::vector<short> denominator = {1};            // 2 + x
+    std::vector<short> numerator = {928,1,928,1};  
 
-    auto result = calc.PolyDivision(numerator, denominator);
+    auto result = deco.ChienSearch(numerator);
 
-    std::cout << "Quotient: ";
-    for (auto i : result.first) {
+    std::cout << "Search: ";
+    for (auto i : result) {
         std::cout << i << " ";
     }   
     cout<<endl;
-    cout<<"Remainder: " ;
-    for (auto i : result.second) {
-        std::cout << i << " ";
-    }
-    cout<<endl;
+
 }

@@ -58,19 +58,11 @@ class Decoder{
 
         vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
 
-        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> a, vector<short> b);
+        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2);
 
-        // vector<bool>  indicesBorraduraBloque(string nombreArchivo);
+        vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
 
-        // array leerBloqueRecibido(string nombreArchivo);
-
-        // array calcularErasureLocatorPolynomial();
-
-        // array calcularSindrome(array bloqueRecibido);
-
-        // array calcularErrorLocatorPolynomial();
-        
-        // array calcularErrorEvaluatorPolynomial();
+        vector<short> ChienSearch(vector<short> errorLocatorPoly);
         
 };
 

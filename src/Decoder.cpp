@@ -155,7 +155,7 @@ vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndrom
     return calc.PolyDivision(res, this->xr).second;
 }
 
-pair< vector<short>,  vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
+pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
     vector<short> r0 = poly1;
@@ -163,19 +163,65 @@ pair< vector<short>,  vector<short>> Decoder::extendedEuclideanAlgorithm(vector<
     vector<short> t0 = {0};
     vector<short> t1 = {1};
 
-    while (r1.size() - 1 < stop && stop < r0.size() - 1) {
-         vector<short> quotient = calc.PolyDivision(r0, r1).first;
-         vector<short> temp = r0;
-
+    while (r1.size() - 1 < stop && stop <= r0.size() - 1) {
+        pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
+        vector<short> quotient = res.first;
         r0 = r1;
-        r1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, r1));
+        r1 = res.second;
 
-        temp = t0;
+        vector<short> temp = t0;
         t0 = t1;
         t1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, t1));
     }
     return make_pair(t1,r1);
-    // esta linea seria si supieramos que es el c ese
-    // return  make_pair(calc.PolyMultiplication(t1, c), calc.PolyMultiplication(r1, c));
+}
+
+vector<short> Decoder::recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly){
+    Calculator calc = Calculator(this->q);
+    return calc.PolyMultiplication(erasureLocatorPoly, calculateErrorLocatorPoly);
+}
+
+vector<short> Decoder::ChienSearch(vector<short> poly){
+    vector<short> res;
+    vector<vector<short>> gammaMatrix;
+    Calculator calc = Calculator(this->q);
+    int amountRoots = 0;
+    int degree = (int)poly.size() - 1;
+    if (poly[0]==0){
+        res.push_back(0);
+        amountRoots++;
+    }
+    if (amountRoots == degree){
+        return res;
+    }
+    gammaMatrix.push_back(poly);
+    short sum = 0;
+    for (auto i: poly){
+        sum = calc.Add(sum, i);
+    }
+    if (sum == 0){
+        res.push_back(1);
+        amountRoots++;
+    }
+    if (amountRoots == degree){
+        return res;
+    }
+    for (int i = 1; i <= this->q-2; i++){
+        vector<short> row;
+        sum = 0;
+        for (int j = 0; j <= degree; j++){
+            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j]));
+            sum = calc.Add(sum, row[j]);
+        }
+        if (sum == 0){
+            res.push_back(gf929alog[i]);
+            amountRoots++;
+        }
+        if (amountRoots == degree){
+            return res;
+        }
+        gammaMatrix.push_back(row);
+    }
+    return res;
 }
 
