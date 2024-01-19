@@ -56,32 +56,21 @@ int main() {
             
             vector<short> errorLocatorPolynomial = res.first; //  Lambda (x)
 
-            // for (auto i: errorLocatorPolynomial) {
-            //     cout<<i<<" ";
-            // }
-            // cout<<endl;
             vector<short> errorEvaluatorPolynomial = res.second; //  Gamma(x)
-            // for (auto i: errorEvaluatorPolynomial) {
-            //     cout<<i<<" ";
-            // }
-            // cout<<endl;
             
             errorLocatorPolynomial = deco.recalculateErrorLocatorPolynomial(erasureLocatorPolynomial, errorLocatorPolynomial);
 
             pair<vector<short>, vector<short>> errors = deco.ChienSearch(errorLocatorPolynomial);
             
             vector<short> roots = errors.first;
-            
+
             vector<short> rootsIndexes = errors.second;
+
             vector<short> errorPolynomial = deco.ForneyAlgorithm(roots, errorLocatorPolynomial, errorEvaluatorPolynomial);
+            
             vector<short> errorLocations = deco.CalculateErrorLocations(rootsIndexes);
            
             vector<short> decodedWord = deco.Decode(receivedWord, errorLocations, errorPolynomial);
-
-            // for (auto i: decodedWord) {
-            //     printBits(i);
-            // }
-            // cout<<endl;
 
             // Save sorted values to file
             // saveValuesToFile(decodedWord, outputFile);

@@ -165,7 +165,7 @@ pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<sh
     // cout<< "r0 size "<< r0.size()<<endl;
     // cout<< "r1 size "<< r1.size()<<endl;
 
-    while (r1.size() - 1 < stop && stop <= r0.size() - 1) {
+    while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
         pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
         vector<short> quotient = res.first;
         r0 = r1;
