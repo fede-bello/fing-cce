@@ -21,7 +21,7 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){        
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
 
     if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
-        cout << "Error reading from file " << filename <<  endl;
+        // cout << "Error reading from file " << filename <<  endl;
         file.close();
         return vector<short> {};
     }
@@ -114,11 +114,9 @@ vector<vector<short>> Decoder::parityCheckMatrix(){
 // CONVENCION PARA LOS POLINOMIOS: POLINOMIO[0] ES EL TERMINO DE MENOR ORDEN (INDEPENDIENTE) //
 
 // NO FUE PROBADA AUN
-vector<short> Decoder::calculateSyndromePolynomial(){       
+vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H){       
     Calculator calc = Calculator(this->q);                  
     vector<short> res;
-    vector<vector<short>> H = this->parityCheckMatrix();
-    vector<short> symbols = this->readBlockSymbolFile();
     
     for (int i = 0; i < this->r; i++){      // Calcula el producto Matricial entre H e y //
         short sum = 0;
@@ -156,13 +154,16 @@ vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndrom
     return calc.PolyDivision(res, this->xr).second;
 }
 
-pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
+pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
-    vector<short> r0 = poly1;
-    vector<short> r1 = poly2;
+    vector<short> r0 = this->xr;
+    vector<short> r1 = poly1;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
+
+    // cout<< "r0 size "<< r0.size()<<endl;
+    // cout<< "r1 size "<< r1.size()<<endl;
 
     while (r1.size() - 1 < stop && stop <= r0.size() - 1) {
         pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
