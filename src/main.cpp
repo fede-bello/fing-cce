@@ -7,7 +7,7 @@
 
 using namespace std;
 
-void saveValuesToFile(const vector<short>& values, ofstream& outputFile) {
+void saveValuesToFile(const vector<short>& values, ofstream& outputFile) {      // REVISAR
     // Copy the values to a temporary vector to avoid modifying the original vector
 
     for (short value : values) {
@@ -24,6 +24,7 @@ void printBits(short num) {
 }
 
 int main() {
+   
     Decoder deco = Decoder(10, 7, "utils/misdatos.ech", "utils/misdatos.eras");
 
     // ofstream outputFile("output.txt");  // Open the output file
@@ -39,10 +40,6 @@ int main() {
         }
 
         vector<int> indexErasures = deco.readIndexErasFile();
-
-
-
-
 
         if (!deco.isUncorrectable(indexErasures)) {
 

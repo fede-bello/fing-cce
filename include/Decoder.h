@@ -58,7 +58,7 @@ class Decoder{
 
         vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
 
-        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly1);
+        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly);
 
         vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
 

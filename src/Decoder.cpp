@@ -6,7 +6,7 @@
 
 vector<short>  Decoder::readBlock(const  string &filename, const int n){        // LEE UN BLOQUE Y LO ALMACENA EN UN BUFFER
     // leer un bloque implica n simbolos, n simbolos son 2*n bytes
-     ifstream file(filename,  ios::binary);
+    ifstream file(filename,  ios::binary);
     if (!file.is_open()) {
          cerr << "Error opening file " << filename <<  endl;
         return {};
@@ -38,13 +38,15 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){        
 vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  // LEE UN BLOQUE Y DEVUELVE LOS INDICES DE BORRADURAS
     vector<int> indices;
 
-     ifstream file(filename,  ios::binary);
+    ifstream file(filename,  ios::binary);
 
     if (!file.is_open()) {
          cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
+
     int bytesToRead = n;
+    
     file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
     char byte;
@@ -113,7 +115,6 @@ vector<vector<short>> Decoder::parityCheckMatrix(){
 
 // CONVENCION PARA LOS POLINOMIOS: POLINOMIO[0] ES EL TERMINO DE MENOR ORDEN (INDEPENDIENTE) //
 
-// NO FUE PROBADA AUN
 vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H){       
     Calculator calc = Calculator(this->q);                  
     vector<short> res;
@@ -154,16 +155,13 @@ vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndrom
     return calc.PolyDivision(res, this->xr).second;
 }
 
-pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1) {
+pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
     vector<short> r0 = this->xr;
-    vector<short> r1 = poly1;
+    vector<short> r1 = poly;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
-
-    // cout<< "r0 size "<< r0.size()<<endl;
-    // cout<< "r1 size "<< r1.size()<<endl;
 
     while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
         pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
@@ -184,49 +182,65 @@ vector<short> Decoder::recalculateErrorLocatorPolynomial(vector<short> erasureLo
 }
 
 pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
-    vector<short> res;
+    vector<short> res;  
     vector<short> index;
     vector<vector<short>> gammaMatrix;
     Calculator calc = Calculator(this->q);
-    int amountRoots = 0;
-    int degree = (int)poly.size() - 1;
-    if (poly[0]==0){
+    
+    int amountRoots = 0;    // Cantidad de roots encontradas
+    
+    int degree = (int)poly.size() - 1;  // Grado del Polinomio
+    
+    if (poly[0] == 0){        //Evaluo si 0 es root (NUNCA DEBERIA ENTRAR)
         res.push_back(0);
         amountRoots++;
+        
+        if (amountRoots == degree){
+            return make_pair(res,index);
+        }
     }
-    if (amountRoots == degree){
-        return make_pair(res,index);
-    }
-    gammaMatrix.push_back(poly);
-    short sum = 0;
+
+    // -------------- Evaluo si 1 = alpha^0 es root -------------- //
+    int sum = 0;
+    
     for (auto i: poly){
         sum = calc.Add(sum, i);
     }
+    
     if (sum == 0){
-        index.push_back(1);
-        res.push_back(0);
-        amountRoots++;
+        index.push_back(0);     // <-------- Index y Res cambiados
+        res.push_back(1);
+        amountRoots++;        
+        if (amountRoots == degree){
+            return make_pair(res, index);
+        }
     }
-    if (amountRoots == degree){
-        return make_pair(res, index);
-    }
-    for (int i = 1; i <= this->q-2; i++){
+    // ----------------------------------------------------------- //
+
+    gammaMatrix.push_back(poly);
+        
+    for (int i = 1; i <= this->q-2; i++){   // Recorro el resto de los elementos del alfabeto: 
+                                            // desde alpha^1 hasta alpha^927.
         vector<short> row;
         sum = 0;
-        for (int j = 0; j <= degree; j++){
-            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j]));
+        
+        for (int j = 0; j <= degree; j++){      // Recorro todos los elementos de la fila i-1 de gammaMatrix
+            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j])); // Voy creando la nueva fila
             sum = calc.Add(sum, row[j]);
         }
+        
         if (sum == 0){
             res.push_back(gf929alog[i]);
             index.push_back(i);
             amountRoots++;
+            if (amountRoots == degree){
+                return make_pair(res,index);
+            }
         }
-        if (amountRoots == degree){
-            return make_pair(res,index);
-        }
+
         gammaMatrix.push_back(row);
     }
+    
     return make_pair(res, index);
 }
 
