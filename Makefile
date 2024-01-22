@@ -13,8 +13,8 @@ SRCDIR := src # Source Directory
 BUILDDIR := build # Build Directory
 TESTDIR := test # Tests Directory
 TESTAPP := example # Test name
-BINDIR := bin # App, tests, spikes executables
-TARGET := bin/cce # Main executable of the project
+BINDIR := . # App, tests, spikes executables
+TARGET := rsdecode  # Main executable of the project
 
 SRCEXT := cpp # Extension
 SOURCES := $(shell find $(SRCDIR) -type f -name *.$(SRCEXT)) # Source files (Dynamic)

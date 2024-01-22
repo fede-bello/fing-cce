@@ -26,7 +26,7 @@ class Decoder{
 
         vector<short> readBlock(const std::string &filename, const int n);
 
-        vector<int> findIndexErasures(const std::string &filename, const int n);
+        vector<short> findIndexErasures(const std::string &filename, const int n);
 
     public:
         Decoder(int n, int r, string symbolfile, string erasfile);
@@ -35,21 +35,23 @@ class Decoder{
 
         void nextBlock();
 
+        vector<short> getXr();
+
         vector<short> readBlockSymbolFile();
 
-        vector<int> readIndexErasFile();
+        vector<short> readIndexErasFile();
 
         vector<vector<short>> parityCheckMatrix();
 
         vector<short> calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H);
 
-        vector<short> calculateErasureLocatorPolynomial();
+        vector<short> calculateErasureLocatorPolynomial(vector<short> indexErasures);
 
-        bool isUncorrectable(vector<int> indexErasures);
+        bool isUncorrectable(vector<short> indexErasures);
 
         vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
 
-        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly);
+        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2);
 
         vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
 

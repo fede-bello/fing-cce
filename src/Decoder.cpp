@@ -19,7 +19,6 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
      vector<short> buffer(n);
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
     if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
-        cout << "Error reading from file " << filename <<  endl;
         file.close();
         return vector<short> {};
     }
@@ -37,22 +36,21 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
 
 
 
-vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  
-    vector<int> indices;
+vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {  
+    vector<short> indices;
 
     ifstream file(filename,  ios::binary);
 
     if (!file.is_open()) {
-         cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
 
-    int bytesToRead = n;
+    short bytesToRead = n;
     
     file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
     char byte;
-    int index = 0;
+    short index = 0;
     while (file.read(&byte, 1) && (index<n)) {
         if (byte == 1) {
             indices.push_back(n-index-1);
@@ -98,13 +96,17 @@ void Decoder::nextBlock(){
     this->cantBloquesLeidos++;
 }
 
+vector<short> Decoder::getXr(){
+    return this->xr;
+}
+
 vector<short> Decoder::readBlockSymbolFile(){
     vector<short> res = this->readBlock(this->symbolfile, this->n);
     return res;
 }
 
-vector<int> Decoder::readIndexErasFile(){
-    vector<int> res = this->findIndexErasures(this->erasfile, this->n);
+vector<short> Decoder::readIndexErasFile(){
+    vector<short> res = this->findIndexErasures(this->erasfile, this->n);
     return res;
 }
 
@@ -143,11 +145,10 @@ vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector
     return res;
 }
 
-vector<short> Decoder::calculateErasureLocatorPolynomial(){
+vector<short> Decoder::calculateErasureLocatorPolynomial(vector<short> indexErasures){
     Calculator calc = Calculator(this->q);
-    vector<int> indices = this->readIndexErasFile();
     vector<short> res(1,1);     
-    for (short indice : indices){
+    for (short indice : indexErasures){
         vector<short> aux = {1, calc.Subtract(0,gf929alog[indice])};
         res = calc.PolyMultiplication(res, aux);
     }
@@ -155,7 +156,7 @@ vector<short> Decoder::calculateErasureLocatorPolynomial(){
     return res;
 }
 
-bool Decoder::isUncorrectable(vector<int> indexErasures){
+bool Decoder::isUncorrectable(vector<short> indexErasures){
     this->rho = (int)indexErasures.size();
     return this->rho > this->r;
 }
@@ -168,11 +169,11 @@ vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndrom
     return calc.PolyDivision(res, this->xr).second;
 }
 
-pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly) {
+pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
-    vector<short> r0 = this->xr;
-    vector<short> r1 = poly;
+    vector<short> r0 = poly2;
+    vector<short> r1 = poly1;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
     while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
