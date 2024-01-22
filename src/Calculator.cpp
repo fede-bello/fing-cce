@@ -18,9 +18,7 @@ short Calculator::Inverse(int num){
 
 short Calculator::Division(int num1, int num2){
     if (num2 == 0){
-        cout<<"No se puede dividir por 0"<<endl;
         return 0;
-        // agregar exception
     }
     return Multiplication(num1,Inverse(num2));
 }
