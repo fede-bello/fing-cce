@@ -4,8 +4,7 @@
 
 // -------------------------- PRIVATE -------------------------- //
 
-vector<short>  Decoder::readBlock(const  string &filename, const int n){        // LEE UN BLOQUE Y LO ALMACENA EN UN BUFFER
-    // leer un bloque implica n simbolos, n simbolos son 2*n bytes
+vector<short>  Decoder::readBlock(const  string &filename, const int n){        
     ifstream file(filename,  ios::binary);
     if (!file.is_open()) {
          cerr << "Error opening file " << filename <<  endl;
@@ -21,21 +20,25 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){        
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
 
     if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
-        // cout << "Error reading from file " << filename <<  endl;
+        cout << "Error reading from file " << filename <<  endl;
         file.close();
         return vector<short> {};
     }
     file.close();
 
     // Exchange byte order
-     transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
+    transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
         return (value << 8) | ((value >> 8) & 0xFF);
     });
+
+    std::reverse(buffer.begin(), buffer.end());
 
     return buffer;
 }
 
-vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  // LEE UN BLOQUE Y DEVUELVE LOS INDICES DE BORRADURAS
+
+
+vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  
     vector<int> indices;
 
     ifstream file(filename,  ios::binary);
@@ -53,12 +56,13 @@ vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  
     int index = 0;
     while (file.read(&byte, 1) && (index<n)) {
         if (byte == 1) {
-            indices.push_back(index);
+            indices.push_back(n-index-1);
         }
         index++;
     }
 
     file.close();
+
 
     return indices;
 }
@@ -91,14 +95,18 @@ Decoder::Decoder(int n, int r, int alpha ,int q,string symbolfile, string erasfi
     this->xr.push_back(1);
 }
 
+void Decoder::nextBlock(){
+    this->cantBloquesLeidos++;
+}
+
 vector<short> Decoder::readBlockSymbolFile(){
     vector<short> res = this->readBlock(this->symbolfile, this->n);
-    this->cantBloquesLeidos++;
     return res;
 }
 
 vector<int> Decoder::readIndexErasFile(){
-    return this->findIndexErasures(this->erasfile, this->n);
+    vector<int> res = this->findIndexErasures(this->erasfile, this->n);
+    return res;
 }
 
 vector<vector<short>> Decoder::parityCheckMatrix(){
@@ -113,18 +121,24 @@ vector<vector<short>> Decoder::parityCheckMatrix(){
     return res;
 }
 
-// CONVENCION PARA LOS POLINOMIOS: POLINOMIO[0] ES EL TERMINO DE MENOR ORDEN (INDEPENDIENTE) //
+// POLY[0] is the independent term //
 
 vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H){       
     Calculator calc = Calculator(this->q);                  
     vector<short> res;
     
-    for (int i = 0; i < this->r; i++){      // Calcula el producto Matricial entre H e y //
+    
+    for (int i = 0; i < this->r; i++){    
         short sum = 0;
         for (int j = 0; j < this->n; j++){
-            sum += calc.Multiplication(symbols[j],H[i][j]);
+            sum = calc.Add(sum,calc.Multiplication(symbols[j],H[i][j]));
         }
         res.push_back(sum);
+    }
+
+    // remove leading zeros
+    while (!res.empty() && res.back() == 0) {
+        res.pop_back();
     }
     
     return res;
@@ -133,7 +147,7 @@ vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector
 vector<short> Decoder::calculateErasureLocatorPolynomial(){
     Calculator calc = Calculator(this->q);
     vector<int> indices = this->readIndexErasFile();
-    vector<short> res(1,1);     // Se inicializa el polonomio en 1 
+    vector<short> res(1,1);     
     for (short indice : indices){
         vector<short> aux = {1, calc.Subtract(0,gf929alog[indice])};
         res = calc.PolyMultiplication(res, aux);
@@ -162,7 +176,6 @@ pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<sh
     vector<short> r1 = poly;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
-
     while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
         pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
         vector<short> quotient = res.first;
@@ -187,11 +200,11 @@ pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
     vector<vector<short>> gammaMatrix;
     Calculator calc = Calculator(this->q);
     
-    int amountRoots = 0;    // Cantidad de roots encontradas
+    int amountRoots = 0;    
     
-    int degree = (int)poly.size() - 1;  // Grado del Polinomio
+    int degree = (int)poly.size() - 1;  
     
-    if (poly[0] == 0){        //Evaluo si 0 es root (NUNCA DEBERIA ENTRAR)
+    if (poly[0] == 0){        
         res.push_back(0);
         amountRoots++;
         
@@ -199,8 +212,6 @@ pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
             return make_pair(res,index);
         }
     }
-
-    // -------------- Evaluo si 1 = alpha^0 es root -------------- //
     int sum = 0;
     
     for (auto i: poly){
@@ -208,24 +219,22 @@ pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
     }
     
     if (sum == 0){
-        index.push_back(0);     // <-------- Index y Res cambiados
+        index.push_back(0);     
         res.push_back(1);
         amountRoots++;        
         if (amountRoots == degree){
             return make_pair(res, index);
         }
     }
-    // ----------------------------------------------------------- //
 
     gammaMatrix.push_back(poly);
         
-    for (int i = 1; i <= this->q-2; i++){   // Recorro el resto de los elementos del alfabeto: 
-                                            // desde alpha^1 hasta alpha^927.
+    for (int i = 1; i <= this->q-2; i++){   
         vector<short> row;
         sum = 0;
         
-        for (int j = 0; j <= degree; j++){      // Recorro todos los elementos de la fila i-1 de gammaMatrix
-            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j])); // Voy creando la nueva fila
+        for (int j = 0; j <= degree; j++){      
+            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j])); 
             sum = calc.Add(sum, row[j]);
         }
         
@@ -244,14 +253,15 @@ pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
     return make_pair(res, index);
 }
 
-vector<short> Decoder::ForneyAlgorithm(vector<short> errorLocatorPolyRoots,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
+vector<short> Decoder::ForneyAlgorithm(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
     vector<short> res;
     vector<short> derivative = calc.PolyDerivative(errorLocatorPoly);
-    if (errorLocatorPolyRoots.empty()){
+
+    if (errorLocatorPolyRootsIndexes.empty()){
         return res;
     }
-    for (short i : errorLocatorPolyRoots){
+    for (short i : errorLocatorPolyRootsIndexes){
         res.push_back(calc.Multiplication(928,calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
     }
     return res;
@@ -260,7 +270,7 @@ vector<short> Decoder::ForneyAlgorithm(vector<short> errorLocatorPolyRoots,vecto
 vector<short> Decoder::CalculateErrorLocations(vector<short> rootsIndexes){
     vector<short> errorIndexes;
     for (auto i: rootsIndexes){
-        errorIndexes.push_back((1 - i + 928) % 928);
+        errorIndexes.push_back((928 - i) % 928);
     }    
     return errorIndexes;
 }
@@ -272,6 +282,9 @@ vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLoc
         receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
         j++;
     }
+
+
+
     return receivedWord;
 }
 

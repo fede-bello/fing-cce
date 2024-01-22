@@ -8,7 +8,7 @@
 # Fix     : A fix note example
 #
 
-CC := g++ # Main compiler
+CC := g++ -O3 # Main compiler
 SRCDIR := src # Source Directory
 BUILDDIR := build # Build Directory
 TESTDIR := test # Tests Directory

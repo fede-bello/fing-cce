@@ -26,7 +26,7 @@ short Calculator::Division(int num1, int num2){
 }
 
 vector<short> Calculator::PolyMultiplication(vector<short> poly1, vector<short> poly2){ 
-    vector<short> res(poly1.size() + poly2.size() - 1, 0);  // Inicializado con ceros
+    vector<short> res(poly1.size() + poly2.size() - 1, 0);  
     for (long unsigned int i = 0; i < poly1.size(); i++){
         for (long unsigned int j = 0; j < poly2.size(); j++){
             res[i+j] = Add(res[i+j], Multiplication(poly1[i], poly2[j]));
@@ -39,7 +39,7 @@ short Calculator::EvaluatePolyWithNonZero(vector<short> poly, short i){
                                                 // i its the i from alpha^i, therefore we can make use of the table
     short res = 0;
     for (long unsigned int j = 0; j < poly.size(); j++){
-        res = Add(res, Multiplication(poly[i],gf929alog[Multiplication(i,j)]));
+        res = Add(res, Multiplication(poly[j],gf929alog[i*j % (this->q-1)]));
     }
     return res;
 }
@@ -60,7 +60,7 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
         denominator.pop_back();
     }
 
-    if (denominator.empty() || denominator[denominator.size()-1]==0) {
+    if (denominator.empty()) {
         std::cerr << "Error: Division by zero!" << std::endl;
         return std::make_pair(quotient, remainder);
     }
@@ -76,8 +76,6 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
 
     quotient.resize(numDegree - denDegree + 1, 0);
 
-
-    // Perform division
     for (int i = numDegree; i >= denDegree; --i) {
         int term = Division(remainder[i], denominator[denDegree]);
 
