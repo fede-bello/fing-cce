@@ -27,7 +27,7 @@ void saveBitsToFile(const vector<short>& bits, ofstream& outputFile) {
 
 int main() {
    
-    Decoder deco = Decoder(8, 4, "utils/misdatos.ech", "utils/misdatos.eras");
+    Decoder deco = Decoder(96, 32, "utils/misdatos.ech", "utils/misdatos.eras");
 
     ofstream outputFile("output.txt");  
     
@@ -37,9 +37,7 @@ int main() {
     while (true) {
         vector<short> decodedWord;
         vector<short> receivedWord = deco.readBlockSymbolFile();
-        
-
-
+   
         if (receivedWord.empty()) {
             cout<<"No more blocks to read"<<endl;
             break;
@@ -73,41 +71,42 @@ int main() {
                 vector<short> rootsIndexes = errors.second;
 
                 vector<short> errorPolynomial = deco.ForneyAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
+
                 
                 vector<short> errorLocations = deco.CalculateErrorLocations(rootsIndexes);
 
                 decodedWord = deco.Decode(receivedWord, errorLocations, errorPolynomial);
-                std::reverse(receivedWord.begin(), receivedWord.end());
+                std::reverse(decodedWord.begin(), decodedWord.end());
 
                 transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
+                return (value << 8) | ((value >> 8) & 0xFF);
+            });
+
+                // for (auto i: decodedWord){
+                //     printBits(i);
+                // }
+            }
+            else {
+                decodedWord = receivedWord;
+                        std::reverse(decodedWord.begin(), decodedWord.end());
+            transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
+                            return (value << 8) | ((value >> 8) & 0xFF);
+
+                        });
+                // for (auto i: decodedWord){printBits(i);};
+
+            }         
+        }
+        else{
+            decodedWord = receivedWord;
+                    std::reverse(decodedWord.begin(), decodedWord.end());
+transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
                 return (value << 8) | ((value >> 8) & 0xFF);
 
             });
 
-                for (auto i: decodedWord){
-                    printBits(i);
-                }
-            }
-            else {
-                decodedWord = receivedWord;
-                std::reverse(decodedWord.begin(), decodedWord.end());
-                for (auto i: decodedWord){printBits(i);};
-
-
-            }
-            
-            
-        
-        }
-        else{
-            decodedWord = receivedWord;
-            std::reverse(decodedWord.begin(), decodedWord.end());
-                for (auto i: decodedWord){printBits(i);};
-
-
 
         }
-        std::reverse(receivedWord.begin(), receivedWord.end());
 
         outputFile.write((char*)decodedWord.data(), decodedWord.size() * sizeof(short));
 

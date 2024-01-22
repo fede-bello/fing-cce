@@ -13,12 +13,11 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
 
     int bytesToRead =2*n;
 
-    // Add offset to the read 
+    // Add offset to the read
     file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
      vector<short> buffer(n);
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
-
     if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
         cout << "Error reading from file " << filename <<  endl;
         file.close();
@@ -279,7 +278,9 @@ vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLoc
     Calculator calc = Calculator(this->q);
     int j=0;
     for (auto i: errorLocations){
-        receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
+        if (i<(int)receivedWord.size()){
+            receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
+        }
         j++;
     }
 
