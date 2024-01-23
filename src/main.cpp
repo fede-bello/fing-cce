@@ -18,7 +18,6 @@ void printBits(short num) {
     cout<<" ";
 }
 
-
 int main(int argc, char *argv[]) {
 
     int n = 96; 
@@ -60,6 +59,7 @@ int main(int argc, char *argv[]) {
             return 1; 
         }
     }
+    
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
     ofstream outputFile("test/output.txt");  
@@ -113,30 +113,28 @@ int main(int argc, char *argv[]) {
 
                 decodedWord = deco.Decode(receivedWord, errorLocations, errorPolynomial);
 
+                std::reverse(decodedWord.begin(), decodedWord.end());
                 transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
-                return (value << 8) | ((value >> 8) & 0xFF);
-            });
+                    return (value << 8) | ((value >> 8) & 0xFF);
+                });
 
             }
             else {
                 decodedWord = receivedWord;
-                        std::reverse(decodedWord.begin(), decodedWord.end());
-            transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
-                            return (value << 8) | ((value >> 8) & 0xFF);
-
-                        });
+                std::reverse(decodedWord.begin(), decodedWord.end());
+                transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
+                    return (value << 8) | ((value >> 8) & 0xFF);
+                });
 
             }         
         }
         else {
             decodedWord = receivedWord;
-        }
-
-        std::reverse(decodedWord.begin(), decodedWord.end());
-
-        transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
-            return (value << 8) | ((value >> 8) & 0xFF);
-        });       
+            std::reverse(decodedWord.begin(), decodedWord.end());
+            transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
+                return (value << 8) | ((value >> 8) & 0xFF);
+            });  
+        }     
         
         outputFile.write((char*)decodedWord.data(), decodedWord.size() * sizeof(short));
 
