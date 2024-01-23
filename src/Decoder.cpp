@@ -5,54 +5,47 @@
 // -------------------------- PRIVATE -------------------------- //
 
 vector<short>  Decoder::readBlock(const  string &filename, const int n){        
-    ifstream file(filename,  ios::binary);
+    ifstream file(filename, ios::binary);
+    
     if (!file.is_open()) {
-         cerr << "Error opening file " << filename <<  endl;
+        cout << "Error reading from file " << filename <<  endl;
         return {};
     }
 
     int bytesToRead =2*n;
 
     // Add offset to the read
-    file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
+    file.seekg(this->cantBloquesLeidos*bytesToRead, ios::beg);
 
-     vector<short> buffer(n);
+    vector<short> buffer(n);
     file.read(reinterpret_cast<char*>(buffer.data()), bytesToRead);
+
     if (file.gcount() < static_cast< streamsize>(bytesToRead)) {
-        cout << "Error reading from file " << filename <<  endl;
         file.close();
-        return vector<short> {};
+        return {};
     }
+    
     file.close();
-
-    // Exchange byte order
-    transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
-        return (value << 8) | ((value >> 8) & 0xFF);
-    });
-
-    std::reverse(buffer.begin(), buffer.end());
 
     return buffer;
 }
 
+vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {  
+    vector<short> indices;
 
-
-vector<int> Decoder::findIndexErasures(const  string &filename, const int n) {  
-    vector<int> indices;
-
-    ifstream file(filename,  ios::binary);
+    ifstream file(filename, ios::binary);
 
     if (!file.is_open()) {
          cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
 
-    int bytesToRead = n;
+    short bytesToRead = n;
     
     file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
     char byte;
-    int index = 0;
+    short index = 0;
     while (file.read(&byte, 1) && (index<n)) {
         if (byte == 1) {
             indices.push_back(n-index-1);
@@ -98,13 +91,17 @@ void Decoder::nextBlock(){
     this->cantBloquesLeidos++;
 }
 
+vector<short> Decoder::getXr(){
+    return this->xr;
+}
+
 vector<short> Decoder::readBlockSymbolFile(){
     vector<short> res = this->readBlock(this->symbolfile, this->n);
     return res;
 }
 
-vector<int> Decoder::readIndexErasFile(){
-    vector<int> res = this->findIndexErasures(this->erasfile, this->n);
+vector<short> Decoder::readIndexErasFile(){
+    vector<short> res = this->findIndexErasures(this->erasfile, this->n);
     return res;
 }
 
@@ -125,8 +122,7 @@ vector<vector<short>> Decoder::parityCheckMatrix(){
 vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H){       
     Calculator calc = Calculator(this->q);                  
     vector<short> res;
-    
-    
+        
     for (int i = 0; i < this->r; i++){    
         short sum = 0;
         for (int j = 0; j < this->n; j++){
@@ -143,36 +139,32 @@ vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector
     return res;
 }
 
-vector<short> Decoder::calculateErasureLocatorPolynomial(){
+vector<short> Decoder::calculateErasureLocatorPolynomial(vector<short> indexErasures){
     Calculator calc = Calculator(this->q);
-    vector<int> indices = this->readIndexErasFile();
     vector<short> res(1,1);     
-    for (short indice : indices){
+    for (short indice : indexErasures){
         vector<short> aux = {1, calc.Subtract(0,gf929alog[indice])};
         res = calc.PolyMultiplication(res, aux);
-    }
- 
+    } 
     return res;
 }
 
-bool Decoder::isUncorrectable(vector<int> indexErasures){
+bool Decoder::isUncorrectable(vector<short> indexErasures){
     this->rho = (int)indexErasures.size();
     return this->rho > this->r;
 }
 
 vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial){
     Calculator calc = Calculator(this->q);
-
     vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
-
     return calc.PolyDivision(res, this->xr).second;
 }
 
-pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly) {
+pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
-    vector<short> r0 = this->xr;
-    vector<short> r1 = poly;
+    vector<short> r0 = poly2;
+    vector<short> r1 = poly1;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
     while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
@@ -193,24 +185,13 @@ vector<short> Decoder::recalculateErrorLocatorPolynomial(vector<short> erasureLo
     return calc.PolyMultiplication(erasureLocatorPoly, calculateErrorLocatorPoly);
 }
 
-pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
-    vector<short> res;  
+vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
     vector<short> index;
     vector<vector<short>> gammaMatrix;
     Calculator calc = Calculator(this->q);
     
     int amountRoots = 0;    
-    
     int degree = (int)poly.size() - 1;  
-    
-    if (poly[0] == 0){        
-        res.push_back(0);
-        amountRoots++;
-        
-        if (amountRoots == degree){
-            return make_pair(res,index);
-        }
-    }
     int sum = 0;
     
     for (auto i: poly){
@@ -219,73 +200,62 @@ pair<vector<short>,vector<short>> Decoder::ChienSearch(vector<short> poly){
     
     if (sum == 0){
         index.push_back(0);     
-        res.push_back(1);
         amountRoots++;        
-        if (amountRoots == degree){
-            return make_pair(res, index);
-        }
     }
 
     gammaMatrix.push_back(poly);
-        
-    for (int i = 1; i <= this->q-2; i++){   
+
+    int i = 1;
+
+    while((i <= this->q-2) && (amountRoots < degree)) {
         vector<short> row;
         sum = 0;
         
         for (int j = 0; j <= degree; j++){      
-            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j])); 
+            row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j % 928])); 
             sum = calc.Add(sum, row[j]);
         }
         
         if (sum == 0){
-            res.push_back(gf929alog[i]);
             index.push_back(i);
             amountRoots++;
-            if (amountRoots == degree){
-                return make_pair(res,index);
-            }
         }
 
-        gammaMatrix.push_back(row);
+        gammaMatrix.push_back(row); 
+
+        i++;       
     }
     
-    return make_pair(res, index);
+    return index;
 }
 
-vector<short> Decoder::ForneyAlgorithm(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
+pair<vector<short>, vector<short>> Decoder::ForneysFormula(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
     vector<short> res;
+    vector<short> errorLocations;
     vector<short> derivative = calc.PolyDerivative(errorLocatorPoly);
 
     if (errorLocatorPolyRootsIndexes.empty()){
-        return res;
+        return make_pair(res, errorLocations);
     }
+    
     for (short i : errorLocatorPolyRootsIndexes){
-        res.push_back(calc.Multiplication(928,calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
+        res.push_back(calc.Multiplication(928, calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
+        errorLocations.push_back((928 - i) % 928);
     }
-    return res;
-}
-
-vector<short> Decoder::CalculateErrorLocations(vector<short> rootsIndexes){
-    vector<short> errorIndexes;
-    for (auto i: rootsIndexes){
-        errorIndexes.push_back((928 - i) % 928);
-    }    
-    return errorIndexes;
+    
+    return make_pair(res, errorLocations);
 }
 
 vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues){
     Calculator calc = Calculator(this->q);
     int j=0;
     for (auto i: errorLocations){
-        if (i<(int)receivedWord.size()){
+        if (i < (int)receivedWord.size()){
             receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
         }
         j++;
     }
-
-
-
     return receivedWord;
 }
 
