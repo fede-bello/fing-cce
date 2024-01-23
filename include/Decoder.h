@@ -10,13 +10,14 @@ using namespace std;
 
 class Decoder{
     private: 
+        
         int n, r;
 
-        int q=929;
+        int q = 929;
 
         int rho;
 
-        int alpha=3;
+        int alpha = 3;
         
         int cantBloquesLeidos;
 
@@ -29,6 +30,7 @@ class Decoder{
         vector<short> findIndexErasures(const std::string &filename, const int n);
 
     public:
+        
         Decoder(int n, int r, string symbolfile, string erasfile);
 
         Decoder(int n, int r, int alpha, int q, string symbolfile, string erasfile);
@@ -55,11 +57,9 @@ class Decoder{
 
         vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
 
-        pair<vector<short>,vector<short>> ChienSearch(vector<short> errorLocatorPoly);
+        vector<short> ChienSearchNonZero(vector<short> errorLocatorPoly);
         
-        vector<short> ForneyAlgorithm(vector<short> errorLocatorPolyRoots,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
-
-        vector<short> CalculateErrorLocations(vector<short> rootsIndexes);
+        pair<vector<short>, vector<short>> ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
 
         vector<short> Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues);
 

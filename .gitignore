@@ -1,5 +1,9 @@
-utils/*.ech
 utils/*.rse
 utiles/*.dat
 utils/*.eras
+utils/*.ech
+test/*.ech
+test/*.ech
+test/*.ech
+test/*.ech
 
