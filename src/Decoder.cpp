@@ -55,7 +55,6 @@ vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {
 
     file.close();
 
-
     return indices;
 }
 
