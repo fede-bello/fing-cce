@@ -66,9 +66,9 @@ void printBits(short num) {
 
 int main() {  // FALTA AGREGAR LAS FLAGS //
    
-    Decoder deco = Decoder(20, 6, "utils/misdatos.ech", "utils/misdatos.eras");
+    Decoder deco = Decoder(20, 6, "test/misdatos.ech", "test/misdatos.eras");
 
-    ofstream outputFile("output.txt");  
+    ofstream outputFile("test/output.txt");  
     
     if (!outputFile.is_open()){
         std::cerr << "Error al abrir el archivo de salida." << std::endl;
