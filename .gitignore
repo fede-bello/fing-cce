@@ -6,4 +6,5 @@ test/*.rse
 test/*.dat
 test/*.eras
 test/*.ech
-
+test/*.txt
+testing.sh

@@ -7,16 +7,16 @@
 
 using namespace std;
 
-void printBits(short num) {
-    for (int i = 15; i >= 0; --i) {
-        std::cout << ((num >> i) & 1);
+// void printBits(short num) {
+//     for (int i = 15; i >= 0; --i) {
+//         std::cout << ((num >> i) & 1);
     
-    if (i==8) {
-        std::cout << " ";
-    }
-    }
-    cout<<" ";
-}
+//     if (i==8) {
+//         std::cout << " ";
+//     }
+//     }
+//     cout<<" ";
+// }
 
 
 int main(int argc, char *argv[]) {
@@ -76,12 +76,6 @@ int main(int argc, char *argv[]) {
         vector<short> decodedWord;
         
         vector<short> receivedWord = deco.readBlockSymbolFile();
-
-        transform(receivedWord.begin(), receivedWord.end(), receivedWord.begin(), [](short value) {
-            return (value << 8) | ((value >> 8) & 0xFF);
-        });
-
-        std::reverse(receivedWord.begin(), receivedWord.end());
    
         if (receivedWord.empty()) {
             break;
@@ -108,11 +102,11 @@ int main(int argc, char *argv[]) {
                 vector<short> rootsIndexes = deco.ChienSearchNonZero(errorLocatorPolynomial);
 
                 pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
-                vector<short> errorPolynomial = error.first;
+                vector<short> errorValues = error.first;
+               
                 vector<short> errorLocations = error.second;
 
-                decodedWord = deco.Decode(receivedWord, errorLocations, errorPolynomial);
-
+                decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
             }
             else {
                 decodedWord = receivedWord;
@@ -124,7 +118,6 @@ int main(int argc, char *argv[]) {
             decodedWord = receivedWord;
         }
 
-        std::reverse(decodedWord.begin(), decodedWord.end());
 
         transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
             return (value << 8) | ((value >> 8) & 0xFF);
@@ -135,6 +128,7 @@ int main(int argc, char *argv[]) {
         deco.nextBlock();
 
     }
+
 
     outputFile.close(); 
 

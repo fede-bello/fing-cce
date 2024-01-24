@@ -27,6 +27,14 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
     
     file.close();
 
+
+    transform(buffer.begin(), buffer.end(), buffer.begin(), [](short value) {
+        return (value << 8) | ((value >> 8) & 0xFF);
+    });
+
+    // reverse(buffer.begin(), buffer.end());
+
+
     return buffer;
 }
 
@@ -125,7 +133,7 @@ vector<short> Decoder::calculateSyndromePolynomial(vector<short> symbols, vector
     for (int i = 0; i < this->r; i++){    
         short sum = 0;
         for (int j = 0; j < this->n; j++){
-            sum = calc.Add(sum,calc.Multiplication(symbols[j],H[i][j]));
+            sum = calc.Add(sum,calc.Multiplication(symbols[this->n - j- 1],H[i][j]));
         }
         res.push_back(sum);
     }
@@ -230,31 +238,32 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
 
 pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
-    vector<short> res;
+    vector<short> errorValues;
     vector<short> errorLocations;
     vector<short> derivative = calc.PolyDerivative(errorLocatorPoly);
 
     if (errorLocatorPolyRootsIndexes.empty()){
-        return make_pair(res, errorLocations);
+        return make_pair(errorValues, errorLocations);
     }
     
     for (short i : errorLocatorPolyRootsIndexes){
-        res.push_back(calc.Multiplication(928, calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
+        errorValues.push_back(calc.Multiplication(928, calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
         errorLocations.push_back((928 - i) % 928);
     }
     
-    return make_pair(res, errorLocations);
+    return make_pair(errorValues, errorLocations);
 }
 
 vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues){
     Calculator calc = Calculator(this->q);
     int j=0;
+    vector<short> decodedWord = receivedWord;
     for (auto i: errorLocations){
         if (i < (int)receivedWord.size()){
-            receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
+            decodedWord[this->n - i - 1] = calc.Subtract(receivedWord[this->n - i -1], errorValues[j]);
         }
         j++;
     }
-    return receivedWord;
+    return decodedWord;
 }
 
