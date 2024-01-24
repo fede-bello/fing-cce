@@ -23,15 +23,15 @@ int main(int argc, char *argv[]) {
 
     int n = 96; 
     int r = 32; 
-    string symbolfile = "utils/misdatos.ech"; 
-    string erasfile = "utils/misdatos.eras"; 
+    string symbolfile = "test/misdatos.ech"; 
+    string erasfile = "test/misdatos.eras"; 
     if ((argc == 2) && (string(argv[1]) == "-h")){
         cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl<<endl;
         cerr << "n:              block length (default: 96)" << endl;
         cerr << "r:              code redundancy (default: 32)" << endl;
-        cerr << "symbolfile:     file containing the received symbols (default: utils/misdatos.ech)" << endl;
-        cerr << "erasfile:       file containing the erasure positions (default: utils/misdatos.eras)" << endl;
-        cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s utils/misdatos.ech -e utils/misdatos.eras"<<endl;
+        cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
+        cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
+        cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
         return 1; 
     }
 
@@ -54,9 +54,9 @@ int main(int argc, char *argv[]) {
             cerr << "Usage of: " << argv[0] << "-n n -r r -s symbolfile -e erasfile" << endl;
             cerr << "n: block length (default: 96)" << endl;
             cerr << "r: code redundancy (default: 32)" << endl;
-            cerr << "symbolfile: file containing the received symbols (default: utils/misdatos.ech)" << endl;
-            cerr << "erasfile: file containing the erasure positions (default: utils/misdatos.eras)" << endl;
-            cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s utils/misdatos.ech -e utils/misdatos.eras"<<endl;
+            cerr << "symbolfile: file containing the received symbols (default: test/misdatos.ech)" << endl;
+            cerr << "erasfile: file containing the erasure positions (default: test/misdatos.eras)" << endl;
+            cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
             return 1; 
         }
     }
@@ -113,18 +113,10 @@ int main(int argc, char *argv[]) {
 
                 decodedWord = deco.Decode(receivedWord, errorLocations, errorPolynomial);
 
-                transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
-                return (value << 8) | ((value >> 8) & 0xFF);
-            });
-
             }
             else {
                 decodedWord = receivedWord;
-                        std::reverse(decodedWord.begin(), decodedWord.end());
-            transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
-                            return (value << 8) | ((value >> 8) & 0xFF);
 
-                        });
 
             }         
         }
