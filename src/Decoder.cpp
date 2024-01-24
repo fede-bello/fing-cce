@@ -4,7 +4,7 @@
 
 // -------------------------- PRIVATE -------------------------- //
 
-vector<short>  Decoder::readBlock(const string &filename, const int n){        
+vector<short>  Decoder::readBlock(const  string &filename, const int n){        
     ifstream file(filename, ios::binary);
     
     if (!file.is_open()) {
@@ -30,18 +30,19 @@ vector<short>  Decoder::readBlock(const string &filename, const int n){
     return buffer;
 }
 
-vector<short> Decoder::findIndexErasures(const string &filename, const int n) {  
+vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {  
     vector<short> indices;
 
     ifstream file(filename, ios::binary);
 
     if (!file.is_open()) {
+         cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
 
     short bytesToRead = n;
     
-    file.seekg(this->cantBloquesLeidos*bytesToRead, ios::beg);
+    file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
 
     char byte;
     short index = 0;
@@ -227,7 +228,7 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
     return index;
 }
 
-pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
+pair<vector<short>, vector<short>> Decoder::ForneysFormula(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
     vector<short> res;
     vector<short> errorLocations;
@@ -253,7 +254,7 @@ vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLoc
         if (errorLocation < (int)receivedWord.size()){
             receivedWord[errorLocation] = calc.Subtract(receivedWord[errorLocation], errorValues[i]);
         }
-    }
+}
     return receivedWord;
 }
 

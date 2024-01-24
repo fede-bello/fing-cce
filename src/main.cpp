@@ -7,38 +7,20 @@
 
 using namespace std;
 
-void printBits(short num) {
-    for (int i = 15; i >= 0; --i) {
-        std::cout << ((num >> i) & 1);
-    
-    if (i==8) {
-        std::cout << " ";
-    }
-    }
-    cout<<" ";
-}
-
 int main(int argc, char *argv[]) {
 
     int n = 96; 
     int r = 32; 
     string symbolfile = "test/misdatos.ech"; 
     string erasfile = "test/misdatos.eras"; 
-<<<<<<< HEAD
-
-=======
->>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
+    
     if ((argc == 2) && (string(argv[1]) == "-h")){
         cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl << endl;
         cerr << "n:              block length (default: 96)" << endl;
         cerr << "r:              code redundancy (default: 32)" << endl;
         cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
         cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-<<<<<<< HEAD
-        cerr << "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
-=======
-        cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
->>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
+        cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
         return 1; 
     }
 
@@ -63,15 +45,11 @@ int main(int argc, char *argv[]) {
             cerr << "r: code redundancy (default: 32)" << endl;
             cerr << "symbolfile: file containing the received symbols (default: test/misdatos.ech)" << endl;
             cerr << "erasfile: file containing the erasure positions (default: test/misdatos.eras)" << endl;
-<<<<<<< HEAD
-            cerr << "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
-=======
-            cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
->>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
+            cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
             return 1; 
         }
     }
-    
+
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
     ofstream outputFile("test/output.rsd");  
@@ -119,7 +97,7 @@ int main(int argc, char *argv[]) {
 
                 vector<short> rootsIndexes = deco.ChienSearchNonZero(errorLocatorPolynomial);
 
-                pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
+                pair<vector<short>, vector<short>> error = deco.ForneysFormula(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
                 vector<short> errorPolynomial = error.first;
                 vector<short> errorLocations = error.second;
 
@@ -128,23 +106,18 @@ int main(int argc, char *argv[]) {
             }
             else {
                 decodedWord = receivedWord;
-<<<<<<< HEAD
-=======
-
-
->>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
             }         
         }
         else {
             decodedWord = receivedWord;
-        }     
-        
+        }
+
         std::reverse(decodedWord.begin(), decodedWord.end());
-        
+
         transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
             return (value << 8) | ((value >> 8) & 0xFF);
-        });
-
+        });       
+        
         outputFile.write((char*)decodedWord.data(), decodedWord.size() * sizeof(short));
 
         deco.nextBlock();
