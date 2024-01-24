@@ -4,7 +4,7 @@
 
 // -------------------------- PRIVATE -------------------------- //
 
-vector<short>  Decoder::readBlock(const  string &filename, const int n){        
+vector<short>  Decoder::readBlock(const string &filename, const int n){        
     ifstream file(filename, ios::binary);
     
     if (!file.is_open()) {
@@ -30,7 +30,7 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
     return buffer;
 }
 
-vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {  
+vector<short> Decoder::findIndexErasures(const string &filename, const int n) {  
     vector<short> indices;
 
     ifstream file(filename, ios::binary);
@@ -41,7 +41,7 @@ vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {
 
     short bytesToRead = n;
     
-    file.seekg(this->cantBloquesLeidos*bytesToRead,  ios::beg);
+    file.seekg(this->cantBloquesLeidos*bytesToRead, ios::beg);
 
     char byte;
     short index = 0;
@@ -53,7 +53,6 @@ vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {
     }
 
     file.close();
-
 
     return indices;
 }
@@ -248,12 +247,12 @@ pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> error
 
 vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues){
     Calculator calc = Calculator(this->q);
-    int j=0;
-    for (auto i: errorLocations){
-        if (i < (int)receivedWord.size()){
-            receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
+    int size = (int)errorLocations.size();
+    for (int i = 0; i < size; ++i) {
+        short errorLocation = errorLocations[i];
+        if (errorLocation < (int)receivedWord.size()){
+            receivedWord[errorLocation] = calc.Subtract(receivedWord[errorLocation], errorValues[i]);
         }
-        j++;
     }
     return receivedWord;
 }
