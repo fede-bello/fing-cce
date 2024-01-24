@@ -2,8 +2,8 @@ utils/*.rse
 utiles/*.dat
 utils/*.eras
 utils/*.ech
-test/*.ech
-test/*.ech
-test/*.ech
+test/*.rse
+test/*.dat
+test/*.eras
 test/*.ech
 

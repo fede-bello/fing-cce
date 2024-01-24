@@ -24,14 +24,21 @@ int main(int argc, char *argv[]) {
     int r = 32; 
     string symbolfile = "test/misdatos.ech"; 
     string erasfile = "test/misdatos.eras"; 
+<<<<<<< HEAD
 
+=======
+>>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
     if ((argc == 2) && (string(argv[1]) == "-h")){
         cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl << endl;
         cerr << "n:              block length (default: 96)" << endl;
         cerr << "r:              code redundancy (default: 32)" << endl;
         cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
         cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
+<<<<<<< HEAD
         cerr << "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
+=======
+        cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
+>>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
         return 1; 
     }
 
@@ -56,7 +63,11 @@ int main(int argc, char *argv[]) {
             cerr << "r: code redundancy (default: 32)" << endl;
             cerr << "symbolfile: file containing the received symbols (default: test/misdatos.ech)" << endl;
             cerr << "erasfile: file containing the erasure positions (default: test/misdatos.eras)" << endl;
+<<<<<<< HEAD
             cerr << "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
+=======
+            cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
+>>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
             return 1; 
         }
     }
@@ -117,6 +128,11 @@ int main(int argc, char *argv[]) {
             }
             else {
                 decodedWord = receivedWord;
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> d25f1b82938e33db71a452f09575b538e7b14322
             }         
         }
         else {
