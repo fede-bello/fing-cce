@@ -248,12 +248,12 @@ pair<vector<short>, vector<short>> Decoder::ForneysFormula(vector<short> errorLo
 
 vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues){
     Calculator calc = Calculator(this->q);
-    int j=0;
-    for (auto i: errorLocations){
-        if (i < (int)receivedWord.size()){
-            receivedWord[i] = calc.Subtract(receivedWord[i], errorValues[j]);
+    int size = (int)errorLocations.size();
+    for (int i = 0; i < size; ++i) {
+        short errorLocation = errorLocations[i];
+        if (errorLocation < (int)receivedWord.size()){
+            receivedWord[errorLocation] = calc.Subtract(receivedWord[errorLocation], errorValues[i]);
         }
-        j++;
     }
     return receivedWord;
 }
