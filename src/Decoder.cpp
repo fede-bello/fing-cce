@@ -44,6 +44,7 @@ vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {
     ifstream file(filename, ios::binary);
 
     if (!file.is_open()) {
+         cerr << "Error al abrir el archivo: " << filename <<  endl;
         return indices;  
     }
 
@@ -61,7 +62,6 @@ vector<short> Decoder::findIndexErasures(const  string &filename, const int n) {
     }
 
     file.close();
-
 
     return indices;
 }
@@ -236,7 +236,7 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
     return index;
 }
 
-pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
+pair<vector<short>, vector<short>> Decoder::ForneysFormula(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
     vector<short> errorValues;
     vector<short> errorLocations;

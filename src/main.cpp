@@ -25,13 +25,14 @@ int main(int argc, char *argv[]) {
     int r = 32; 
     string symbolfile = "test/misdatos.ech"; 
     string erasfile = "test/misdatos.eras"; 
+    
     if ((argc == 2) && (string(argv[1]) == "-h")){
-        cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl<<endl;
+        cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl << endl;
         cerr << "n:              block length (default: 96)" << endl;
         cerr << "r:              code redundancy (default: 32)" << endl;
         cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
         cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-        cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
+        cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
         return 1; 
     }
 
@@ -56,13 +57,14 @@ int main(int argc, char *argv[]) {
             cerr << "r: code redundancy (default: 32)" << endl;
             cerr << "symbolfile: file containing the received symbols (default: test/misdatos.ech)" << endl;
             cerr << "erasfile: file containing the erasure positions (default: test/misdatos.eras)" << endl;
-            cerr<< "Example: "<<argv[0]<<" -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras"<<endl;
+            cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
             return 1; 
         }
     }
+
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
-    ofstream outputFile("test/output.txt");  
+    ofstream outputFile("test/output.rsd");  
     
     if (!outputFile.is_open()){
         std::cerr << "Error al abrir el archivo de salida." << std::endl;
@@ -110,8 +112,6 @@ int main(int argc, char *argv[]) {
             }
             else {
                 decodedWord = receivedWord;
-
-
             }         
         }
         else {

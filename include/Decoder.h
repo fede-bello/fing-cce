@@ -59,7 +59,7 @@ class Decoder{
 
         vector<short> ChienSearchNonZero(vector<short> errorLocatorPoly);
         
-        pair<vector<short>, vector<short>> ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
+        pair<vector<short>, vector<short>> ForneysFormula(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
 
         vector<short> Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues);
 
