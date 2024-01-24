@@ -32,8 +32,6 @@ vector<short>  Decoder::readBlock(const  string &filename, const int n){
         return (value << 8) | ((value >> 8) & 0xFF);
     });
 
-    // reverse(buffer.begin(), buffer.end());
-
 
     return buffer;
 }
@@ -236,7 +234,7 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
     return index;
 }
 
-pair<vector<short>, vector<short>> Decoder::ForneysFormula(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
+pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
     Calculator calc = Calculator(this->q);
     vector<short> errorValues;
     vector<short> errorLocations;

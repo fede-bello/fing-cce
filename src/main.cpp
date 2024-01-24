@@ -108,7 +108,7 @@ int main(int argc, char *argv[]) {
                
                 vector<short> errorLocations = error.second;
 
-                decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
+               decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
             }
             else {
                 decodedWord = receivedWord;
