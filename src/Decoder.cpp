@@ -231,7 +231,13 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
         i++;       
     }
     
-    return index;
+    if (amountRoots == degree){
+        return index;
+    }
+    else {
+        return {};
+    }
+    
 }
 
 pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){

@@ -7,19 +7,7 @@
 
 using namespace std;
 
-// void printBits(short num) {
-//     for (int i = 15; i >= 0; --i) {
-//         std::cout << ((num >> i) & 1);
-    
-//     if (i==8) {
-//         std::cout << " ";
-//     }
-//     }
-//     cout<<" ";
-// }
-
-
-int main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN COMO DICE LA LETRA //
 
     int n = 96; 
     int r = 32; 
@@ -27,13 +15,14 @@ int main(int argc, char *argv[]) {
     string erasfile = "test/misdatos.eras"; 
     
     if ((argc == 2) && (string(argv[1]) == "-h")){
-        cerr << "Usage of: " << argv[0] << " -n n -r r -s symbolfile -e erasfile:" << endl << endl;
+        cerr << "Usage of: rsdecode -n n -r r -s symbolfile -e erasfile:" << endl;
+        cerr << "Flags: " << endl;
         cerr << "n:              block length (default: 96)" << endl;
         cerr << "r:              code redundancy (default: 32)" << endl;
         cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
         cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-        cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
-        return 1; 
+        cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
+        return 0; 
     }
 
     for (int i = 1; i < argc; ++i) {
@@ -52,19 +41,20 @@ int main(int argc, char *argv[]) {
             erasfile = argv[i + 1];
             i++; 
         } else {
-            cerr << "Usage of: " << argv[0] << "-n n -r r -s symbolfile -e erasfile" << endl;
-            cerr << "n: block length (default: 96)" << endl;
-            cerr << "r: code redundancy (default: 32)" << endl;
-            cerr << "symbolfile: file containing the received symbols (default: test/misdatos.ech)" << endl;
-            cerr << "erasfile: file containing the erasure positions (default: test/misdatos.eras)" << endl;
-            cerr<< "Example: " << argv[0] << " -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
+            cerr << "Usage of: rsdecode -n n -r r -s symbolfile -e erasfile:" << endl;
+            cerr << "Flags: " << endl;
+            cerr << "n:              block length (default: 96)" << endl;
+            cerr << "r:              code redundancy (default: 32)" << endl;
+            cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
+            cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
+            cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
             return 1; 
         }
     }
 
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
-    ofstream outputFile("test/output.rsd");  
+    ofstream outputFile("output.rsd");  
     
     if (!outputFile.is_open()){
         std::cerr << "Error al abrir el archivo de salida." << std::endl;
@@ -105,7 +95,6 @@ int main(int argc, char *argv[]) {
 
                 pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
                 vector<short> errorValues = error.first;
-               
                 vector<short> errorLocations = error.second;
 
                decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
@@ -118,7 +107,6 @@ int main(int argc, char *argv[]) {
             decodedWord = receivedWord;
         }
 
-
         transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
             return (value << 8) | ((value >> 8) & 0xFF);
         });       
@@ -128,7 +116,6 @@ int main(int argc, char *argv[]) {
         deco.nextBlock();
 
     }
-
 
     outputFile.close(); 
 
