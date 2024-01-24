@@ -54,6 +54,11 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
 
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
+    int cont_bloques_total = 0;
+    int cont_bloques_corregidos = 0;
+    int cont_bloques_incorregibles = 0;
+    int cont_bloques_correctos = 0;
+
     ofstream outputFile("output.rsd");  
     
     if (!outputFile.is_open()){
@@ -93,18 +98,29 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
 
                 vector<short> rootsIndexes = deco.ChienSearchNonZero(errorLocatorPolynomial);
 
-                pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
-                vector<short> errorValues = error.first;
-                vector<short> errorLocations = error.second;
+                if (!rootsIndexes.empty()) {
+                    pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
+                    vector<short> errorValues = error.first;
+                    vector<short> errorLocations = error.second;
 
-               decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
+                    decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
+
+                    cont_bloques_corregidos++;
+                }
+                else {
+                    decodedWord = receivedWord;
+                    cont_bloques_incorregibles++;
+                }
+
             }
             else {
                 decodedWord = receivedWord;
+                cont_bloques_correctos++;
             }         
         }
         else {
             decodedWord = receivedWord;
+            cont_bloques_incorregibles++;
         }
 
         transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
@@ -115,9 +131,16 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
 
         deco.nextBlock();
 
+        cont_bloques_total++;
+
     }
 
     outputFile.close(); 
+    
+    cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
+    cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
+    cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
+    cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
 
     return 0;
 }

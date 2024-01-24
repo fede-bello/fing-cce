@@ -18,6 +18,7 @@ short Calculator::Inverse(int num){
 
 short Calculator::Division(int num1, int num2){
     if (num2 == 0){
+        cerr << "Error: Division by 0" << endl;
         return 0;
     }
     return Multiplication(num1,Inverse(num2));
