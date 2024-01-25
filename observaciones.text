@@ -48,7 +48,7 @@ sificados en tres categorías: sin errores, con errores que se corrigieron, y fa
 Cuando el bloque es incorregible suceden estas cosas:
 - Dividir por cero
 - Indices de errores mas grande que el largo del bloque 
-- amountRoots < degree
+- amountRoots < degree <-------------------------
 
 # ---------------------------------------------- EXPERIMENTOS ---------------------------------------------- #
 

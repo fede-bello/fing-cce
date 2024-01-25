@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) {
     int cont_bloques_correctos = 0;
     vector<short> errorLengths(r, 0);
 
-    ofstream outputFile("output.rsd");  
+    ofstream outputFile("output.dat");  
     
     if (!outputFile.is_open()){
         std::cerr << "Error al abrir el archivo de salida." << std::endl;
@@ -125,6 +125,8 @@ int main(int argc, char *argv[]) {
             decodedWord = receivedWord;
             cont_bloques_incorregibles++;
         }
+
+        decodedWord.erase(decodedWord.end() - r, decodedWord.end());
 
         transform(decodedWord.begin(), decodedWord.end(), decodedWord.begin(), [](short value) {
             return (value << 8) | ((value >> 8) & 0xFF);

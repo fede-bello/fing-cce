@@ -264,10 +264,11 @@ vector<short> Decoder::Decode(vector<short> receivedWord, vector<short> errorLoc
     vector<short> decodedWord = receivedWord;
     for (auto i: errorLocations){
         if (i < (int)receivedWord.size()){
-            decodedWord[this->n - i - 1] = calc.Subtract(receivedWord[this->n - i -1], errorValues[j]);
+            decodedWord[this->n - i - 1] = calc.Subtract(receivedWord[this->n - i - 1], errorValues[j]);
         }
         j++;
     }
+
     return decodedWord;
 }
 
