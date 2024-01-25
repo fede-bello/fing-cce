@@ -59,7 +59,6 @@ int main(int argc, char *argv[]) {
     int cont_bloques_corregidos = 0;
     int cont_bloques_incorregibles = 0;
     int cont_bloques_correctos = 0;
-    vector<short> errorLengths(r, 0);
 
     ofstream outputFile("output.dat");  
     
@@ -71,14 +70,14 @@ int main(int argc, char *argv[]) {
     vector<vector<short>> parityCheckMatrix = deco.parityCheckMatrix();
     
     while (true) {
-
-        vector<short> decodedWord;
         
         vector<short> receivedWord = deco.readBlockSymbolFile();
    
         if (receivedWord.empty()) {
             break;
         }
+
+        vector<short> decodedWord = receivedWord;
 
         vector<short> indexErasures = deco.readIndexErasFile();
         
@@ -106,23 +105,18 @@ int main(int argc, char *argv[]) {
                     vector<short> errorLocations = error.second;
 
                     decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
-                    errorLengths[errorLocations.size() - indexErasures.size()]++;
                     cont_bloques_corregidos++;
                 }
                 else {
-                    decodedWord = receivedWord;
                     cont_bloques_incorregibles++;
                 }
 
             }
             else {
-                decodedWord = receivedWord;
                 cont_bloques_correctos++;
-                errorLengths[0]++;
             }         
         }
         else {
-            decodedWord = receivedWord;
             cont_bloques_incorregibles++;
         }
 
@@ -146,9 +140,6 @@ int main(int argc, char *argv[]) {
     cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
     cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
     cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
-    for (int i = 0; i < r; i++) {
-        cout << "Cantidad de Bloques Corregidos con " << i << " errores: " << errorLengths[i] << endl;
-    }
 
     return 0;
 }
