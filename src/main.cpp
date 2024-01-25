@@ -7,7 +7,8 @@
 
 using namespace std;
 
-int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN COMO DICE LA LETRA //
+int main(int argc, char *argv[]) {     
+
 
     int n = 96; 
     int r = 32; 
@@ -58,6 +59,7 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
     int cont_bloques_corregidos = 0;
     int cont_bloques_incorregibles = 0;
     int cont_bloques_correctos = 0;
+    vector<short> errorLengths(r, 0);
 
     ofstream outputFile("output.rsd");  
     
@@ -104,7 +106,7 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
                     vector<short> errorLocations = error.second;
 
                     decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
-
+                    errorLengths[errorLocations.size() - indexErasures.size()]++;
                     cont_bloques_corregidos++;
                 }
                 else {
@@ -116,6 +118,7 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
             else {
                 decodedWord = receivedWord;
                 cont_bloques_correctos++;
+                errorLengths[0]++;
             }         
         }
         else {
@@ -141,6 +144,9 @@ int main(int argc, char *argv[]) {      // ARREGLAR LAS FLAGS PARA QUE QUEDEN CO
     cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
     cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
     cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
+    for (int i = 0; i < r; i++) {
+        cout << "Cantidad de Bloques Corregidos con " << i << " errores: " << errorLengths[i] << endl;
+    }
 
     return 0;
 }

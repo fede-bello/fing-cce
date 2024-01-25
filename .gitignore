@@ -8,3 +8,5 @@ test/*.eras
 test/*.ech
 test/*.txt
 testing.sh
+*.rsd
+test/*.rsd
