@@ -41,15 +41,6 @@ ma debe imprimir un mensaje de error y breves instrucciones de uso, y terminar
 sin estrellarse. Se debe verificar que los valores de los argumentos numéricos estén
 en rangos correctos (0 < r < n ≤ 928).
 
-El programa debe acumular, e imprimir al terminar, estadísticas de bloques cla-
-sificados en tres categorías: sin errores, con errores que se corrigieron, y fallidos
-(todo desde el punto de vista del decodificador).
-
-Cuando el bloque es incorregible suceden estas cosas:
-- Dividir por cero
-- Indices de errores mas grande que el largo del bloque 
-- amountRoots < degree <-------------------------
-
 # ---------------------------------------------- EXPERIMENTOS ---------------------------------------------- #
 
 Fijamos los parámetros del código RS: n = 96, r = n−k = 32. Utilizando los utilitarios

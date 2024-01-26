@@ -36,10 +36,13 @@ vector<short> Calculator::PolyMultiplication(vector<short> poly1, vector<short> 
 
 short Calculator::EvaluatePolyWithNonZero(vector<short> poly, short i){
                                                 // i its the i from alpha^i, therefore we can make use of the table
-    short res = 0;
-    for (long unsigned int j = 0; j < poly.size(); j++){
-        res = Add(res, Multiplication(poly[j],gf929alog[i*j % (this->q-1)]));
+    int size = (int)poly.size();
+    short res = poly[size - 1];
+
+    for (int j = size - 2; j >= 0; j--){
+        res = Add(poly[j], Multiplication(res, gf929alog[i % (this->q-1)]));
     }
+
     return res;
 }
 
@@ -81,7 +84,7 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
         quotient[i - denDegree] = term;
 
         for (int j = 0; j <= denDegree; ++j) {
-            remainder[i - j] = Subtract(remainder[i-j],Multiplication(term,denominator[denDegree - j]));
+            remainder[i - j] = Subtract(remainder[i-j], Multiplication(term, denominator[denDegree - j]));
         }
     }
 

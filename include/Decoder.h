@@ -25,23 +25,21 @@ class Decoder{
 
         vector<short> xr;
 
-        vector<short> readBlock(const std::string &filename, const int n);
+        vector<short> readBlock(ifstream & symbolfile, const int n);
 
-        vector<short> findIndexErasures(const std::string &filename, const int n);
+        vector<short> findIndexErasures(ifstream & erasfile, const int n);
 
     public:
         
         Decoder(int n, int r, string symbolfile, string erasfile);
 
-        Decoder(int n, int r, int alpha, int q, string symbolfile, string erasfile);
-
         void nextBlock();
 
         vector<short> getXr();
 
-        vector<short> readBlockSymbolFile();
+        vector<short> readBlockSymbolFile(ifstream & symbolfile);
 
-        vector<short> readIndexErasFile();
+        vector<short> readIndexErasFile(ifstream & erasfile);
 
         vector<vector<short>> parityCheckMatrix();
 

@@ -9,7 +9,6 @@ using namespace std;
 
 int main(int argc, char *argv[]) {     
 
-
     int n = 96; 
     int r = 32; 
     string symbolfile = "test/misdatos.ech"; 
@@ -60,8 +59,19 @@ int main(int argc, char *argv[]) {
     int cont_bloques_incorregibles = 0;
     int cont_bloques_correctos = 0;
 
+    ifstream sfile(symbolfile, ios::binary);
+    if (!sfile.is_open()) {
+        cout << "Error reading from file " << symbolfile <<  endl;
+        return 0;
+    }
+
+    ifstream efile(erasfile, ios::binary);
+    if (!efile.is_open()) {
+        cout << "Error reading from file " << erasfile <<  endl;
+        return 0;
+    }
+
     ofstream outputFile("output.dat");  
-    
     if (!outputFile.is_open()){
         std::cerr << "Error al abrir el archivo de salida." << std::endl;
         return 0;
@@ -71,7 +81,7 @@ int main(int argc, char *argv[]) {
     
     while (true) {
         
-        vector<short> receivedWord = deco.readBlockSymbolFile();
+        vector<short> receivedWord = deco.readBlockSymbolFile(sfile);
    
         if (receivedWord.empty()) {
             break;
@@ -79,14 +89,14 @@ int main(int argc, char *argv[]) {
 
         vector<short> decodedWord = receivedWord;
 
-        vector<short> indexErasures = deco.readIndexErasFile();
+        vector<short> indexErasures = deco.readIndexErasFile(efile);
         
         if (!deco.isUncorrectable(indexErasures)) {
 
             vector<short> syndromePolynomial = deco.calculateSyndromePolynomial(receivedWord, parityCheckMatrix); 
         
             if (!syndromePolynomial.empty()){
-                                
+                
                 vector<short> erasureLocatorPolynomial = deco.calculateErasureLocatorPolynomial(indexErasures); 
 
                 vector<short> modifiedSyndromePolynomial = deco.calculateModifiedSyndromePolynomial(syndromePolynomial, erasureLocatorPolynomial); 
@@ -110,7 +120,6 @@ int main(int argc, char *argv[]) {
                 else {
                     cont_bloques_incorregibles++;
                 }
-
             }
             else {
                 cont_bloques_correctos++;
@@ -135,6 +144,10 @@ int main(int argc, char *argv[]) {
     }
 
     outputFile.close(); 
+
+    sfile.close();
+
+    efile.close();
     
     cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
     cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;

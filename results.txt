@@ -1,0 +1,259 @@
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706301583
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 2.81641 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706301586
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 10097 pburst_empirical: 0.10097
+Total symbols: 9600000 non-erased: 9357672 random errors: 55968 psymb_empirical: 0.00598097
+
+Cantidad de Bloques Corregidos: 49384
+Cantidad de Bloques Incorregibles: 2
+Cantidad de Bloques Correctos: 50614
+Cantidad de Bloques Totales: 100000
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb:  6400000  Blks: 100000
+Error counts Bits:        248  Symbols:         52  Blocks:          2    >T:      2 
+Error rates  Bits:  3.875e-06  Symbols:  8.125e-06  Blocks:  2.000e-05
+
+Iteracion 1 completada
+-------------------------------------------
+
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706301785
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 2.81795 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706301789
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 9999 pburst_empirical: 0.09999
+Total symbols: 9600000 non-erased: 9360024 random errors: 56305 psymb_empirical: 0.00601548
+
+Error: Division by zero!
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+EOF on file 2
+Total symb:        0  Blks:      0
+Error counts Bits:          0  Symbols:          0  Blocks:          0    >T:      0 
+Error rates  Bits:       -nan  Symbols:       -nan  Blocks:       -nan
+
+Iteracion 1 completada
+-------------------------------------------
+
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706301842
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 2.81908 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706301846
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 10033 pburst_empirical: 0.10033
+Total symbols: 9600000 non-erased: 9359208 random errors: 56148 psymb_empirical: 0.00599923
+
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+EOF on file 2
+Total symb:        0  Blks:      0
+Error counts Bits:          0  Symbols:          0  Blocks:          0    >T:      0 
+Error rates  Bits:       -nan  Symbols:       -nan  Blocks:       -nan
+
+Iteracion 1 completada
+-------------------------------------------
+
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706301881
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 3.00257 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706301885
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 9882 pburst_empirical: 0.09882
+Total symbols: 9600000 non-erased: 9362832 random errors: 56136 psymb_empirical: 0.00599562
+
+Cantidad de Bloques Corregidos: 43009
+Cantidad de Bloques Incorregibles: 6442
+Cantidad de Bloques Correctos: 50549
+Cantidad de Bloques Totales: 100000
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb:  6400000  Blks: 100000
+Error counts Bits:     841731  Symbols:     175000  Blocks:       9101    >T:   9101 
+Error rates  Bits:  1.315e-02  Symbols:  2.734e-02  Blocks:  9.101e-02
+
+Iteracion 1 completada
+-------------------------------------------
+
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706301946
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 2.81457 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706301950
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 10010 pburst_empirical: 0.1001
+Total symbols: 9600000 non-erased: 9359760 random errors: 56221 psymb_empirical: 0.00600667
+
+Cantidad de Bloques Corregidos: 0
+Cantidad de Bloques Incorregibles: 49550
+Cantidad de Bloques Correctos: 50450
+Cantidad de Bloques Totales: 100000
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb:  6400000  Blks: 100000
+Error counts Bits:    1029023  Symbols:     212253  Blocks:      38014    >T:  38014 
+Error rates  Bits:  1.608e-02  Symbols:  3.316e-02  Blocks:  3.801e-01
+
+Iteracion 1 completada
+-------------------------------------------
+
+-------------------------------------------
+Procesando la iteracion 1
+
+q: 929 bits_out: 10 bytes_out: 2
+n: 64 seed: 1706302149
+Generating 100000 blocks of length 64 to file test/misdatos.dat
+
+Input  file: test/misdatos.dat
+Output file: test/misdatos.rse
+RS parameters:
+Field size: 929
+Field element size: 10
+Primitive element: 3
+Code length n: 96
+Code dimension k: 64
+Code redundancy r: 32
+Start of roots L: 1
+g(x): 0001 0410 0063 0330 0685 0390 0231 0133 0803 0320 0571 0800 0593 0147 0263 0494 0273 0517 0193 0284 0687 0742 0677 0742 0536 0321 0640 0586 0176 0525 0922 0575 0361 
+
+Encoded 100000 blocks, last message block size: 64 elapsed: 2.81592 s
+
+
+q: 929 bits_in: 10 bytes_in: 2 bits_out: 10 bytes_out: 2
+n: 96 pburst: 0.1 burst length: 24 psymb: 0.006 seed: 1706302153
+Input file: test/misdatos.rse
+Output file: test/misdatos.ech
+Erasure indicator file: test/misdatos.eras
+Total blocks: 100000 with burst: 10129 pburst_empirical: 0.10129
+Total symbols: 9600000 non-erased: 9356904 random errors: 56036 psymb_empirical: 0.00598873
+
+Cantidad de Bloques Corregidos: 49479
+Cantidad de Bloques Incorregibles: 0
+Cantidad de Bloques Correctos: 50521
+Cantidad de Bloques Totales: 100000
+
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb:  6400000  Blks: 100000
+Error counts Bits:          0  Symbols:          0  Blocks:          0    >T:      0 
+Error rates  Bits:  0.000e+00  Symbols:  0.000e+00  Blocks:  0.000e+00
+
+Iteracion 1 completada
+-------------------------------------------
+
