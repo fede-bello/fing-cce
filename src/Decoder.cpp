@@ -121,41 +121,59 @@ bool Decoder::isUncorrectable(vector<short> indexErasures){
 }
 
 vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial){
-    Calculator calc = Calculator(this->q);
-    vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
-    return calc.PolyDivision(res, getXr()).second;
+    if (!(syndromePolynomial.empty() || erasureLocatorPolynomial.empty())){
+        Calculator calc = Calculator(this->q);
+        vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
+        return calc.PolyDivision(res, getXr()).second;
+    } 
+    else {
+        return {};
+    }
 }
 
 pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
     double stop = (this->r + this->rho) / 2.0;
     Calculator calc = Calculator(this->q);
+    
+    pair <vector<short>, vector<short>> res;
+    vector<short> quotient;
+    vector<short> temp;
+    
     vector<short> r0 = poly2;
     vector<short> r1 = poly1;
     vector<short> t0 = {0};
     vector<short> t1 = {1};
-    
-    while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
-        pair <vector<short>, vector<short>> res = calc.PolyDivision(r0, r1);
-        vector<short> quotient = res.first;
-        r0 = r1;
-        r1 = res.second;
 
-        vector<short> temp = t0;
-        t0 = t1;
-        t1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, t1));
+    if (!r1.empty()){    
+        while (!(r1.size() - 1 < stop && stop <= r0.size() - 1)) {
+            res = calc.PolyDivision(r0, r1);
+            quotient = res.first;
+            r0 = r1;
+            r1 = res.second;
+
+            temp = t0;
+            t0 = t1;
+            t1 = calc.PolySubtraction(temp, calc.PolyMultiplication(quotient, t1));
+        }
     }
+
     return make_pair(t1,r1);
 }
 
 vector<short> Decoder::recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly){
-    Calculator calc = Calculator(this->q);
-    return calc.PolyMultiplication(erasureLocatorPoly, calculateErrorLocatorPoly);
+    if (!(erasureLocatorPoly.empty() || calculateErrorLocatorPoly.empty())){
+        Calculator calc = Calculator(this->q);
+        return calc.PolyMultiplication(erasureLocatorPoly, calculateErrorLocatorPoly);
+    }
+    else {
+        return {};
+    }
 }
 
 vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
+    vector<short> index = {};
+
     if (!poly.empty()){
-        vector<short> index;
-        vector<vector<short>> gammaMatrix;
         Calculator calc = Calculator(this->q);
         
         int amountRoots = 0;    
@@ -171,27 +189,11 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
             amountRoots++;        
         }
 
-        gammaMatrix.push_back(poly);
-
-        int i = 1;
-
-        while((i <= this->q-2) && (amountRoots < degree)) {
-            vector<short> row;
-            sum = 0;
-            
-            for (int j = 0; j <= degree; j++){      
-                row.push_back(calc.Multiplication(gammaMatrix[i-1][j], gf929alog[j % 928])); 
-                sum = calc.Add(sum, row[j]);
-            }
-            
-            if (sum == 0){
+        for (int i=1; i < this->q && amountRoots < degree; i++){
+            if (calc.EvaluatePolyWithNonZero(poly, i) == 0){
                 index.push_back(i);
                 amountRoots++;
             }
-
-            gammaMatrix.push_back(row); 
-
-            i++;       
         }
         
         if (amountRoots == degree){
@@ -201,9 +203,8 @@ vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
             return {};
         }
     }
-    else {
-        return {};
-    }  
+    return index;
+
 }
 
 pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
