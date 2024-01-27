@@ -60,10 +60,10 @@ int main(int argc, char *argv[]) {
 
     Decoder deco = Decoder(n, r, symbolfile, erasfile);
 
-    int cont_bloques_total = 0;
-    int cont_bloques_corregidos = 0;
-    int cont_bloques_incorregibles = 0;
-    int cont_bloques_correctos = 0;
+    // int cont_bloques_total = 0;
+    // int cont_bloques_corregidos = 0;
+    // int cont_bloques_incorregibles = 0;
+    // int cont_bloques_correctos = 0;
 
     ifstream sfile(symbolfile, ios::binary);
     if (!sfile.is_open()) {
@@ -113,32 +113,33 @@ int main(int argc, char *argv[]) {
                 vector<short> errorLocatorPolynomial = res.first; 
                 vector<short> errorEvaluatorPolynomial = res.second; 
                 
-                errorLocatorPolynomial = deco.recalculateErrorLocatorPolynomial(erasureLocatorPolynomial, errorLocatorPolynomial);
+                errorLocatorPolynomial = deco.recalculateErrorLocatorPolynomial(erasureLocatorPolynomial, errorLocatorPolynomial); //comentar para ver testing
+                vector<short> rootsIndexes = deco.ChienSearchNonZero(errorLocatorPolynomial);  
 
-                vector<short> rootsIndexes = deco.ChienSearchNonZero(errorLocatorPolynomial);
+                // rootsIndexes.insert(rootsIndexes.end(), indexErasures.begin(), indexErasures.end()); // Descoomentar para ver testing
 
                 if (!rootsIndexes.empty()) {
                     pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
                     vector<short> errorValues = error.first;
                     vector<short> errorLocations = error.second;
                     if ((errorValues.empty() || (errorLocations.empty()))){
-                        cont_bloques_incorregibles++;
+                        // cont_bloques_incorregibles++;
                     }
                     else{
                         decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
-                        cont_bloques_corregidos++;
+                        // cont_bloques_corregidos++;
                     }
                 }
                 else {
-                    cont_bloques_incorregibles++;
+                    // cont_bloques_incorregibles++;
                 }
             }
             else {
-                cont_bloques_correctos++;
+                // cont_bloques_correctos++;
             }         
         }
         else {
-            cont_bloques_incorregibles++;
+            // cont_bloques_incorregibles++;
         }
 
         decodedWord.erase(decodedWord.end() - r, decodedWord.end());
@@ -151,7 +152,7 @@ int main(int argc, char *argv[]) {
 
         deco.nextBlock();
 
-        cont_bloques_total++;
+        // cont_bloques_total++;
 
     }
 
@@ -161,10 +162,10 @@ int main(int argc, char *argv[]) {
 
     efile.close();
     
-    cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
-    cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
-    cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
-    cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
+    // cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
+    // cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
+    // cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
+    // cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
 
     return 0;
 }
