@@ -121,14 +121,14 @@ bool Decoder::isUncorrectable(vector<short> indexErasures){
 }
 
 vector<short> Decoder::calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial){
-    if (!(syndromePolynomial.empty() || erasureLocatorPolynomial.empty())){
-        Calculator calc = Calculator(this->q);
-        vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
-        return calc.PolyDivision(res, getXr()).second;
-    } 
-    else {
-        return {};
+    Calculator calc = Calculator(this->q);
+    vector<short> res = calc.PolyMultiplication(syndromePolynomial, erasureLocatorPolynomial);
+    if (res.size() < getXr().size()){
+        return res;
     }
+    res.erase(res.begin() + getXr().size(), res.end());
+
+    return res;
 }
 
 pair<vector<short>, vector<short>> Decoder::extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2) {
@@ -171,40 +171,26 @@ vector<short> Decoder::recalculateErrorLocatorPolynomial(vector<short> erasureLo
 }
 
 vector<short> Decoder::ChienSearchNonZero(vector<short> poly){
-    vector<short> index = {};
+    vector<short> index = {};        
+    int amountRoots = 0;    
+    int degree = (int)poly.size() - 1;  
 
     if (!poly.empty()){
         Calculator calc = Calculator(this->q);
-        
-        int amountRoots = 0;    
-        int degree = (int)poly.size() - 1;  
-        int sum = 0;
-        
-        for (auto i: poly){
-            sum = calc.Add(sum, i);
-        }
-        
-        if (sum == 0){
-            index.push_back(0);     
-            amountRoots++;        
-        }
 
         for (int i=1; i < this->q && amountRoots < degree; i++){
             if (calc.EvaluatePolyWithNonZero(poly, i) == 0){
                 index.push_back(i);
                 amountRoots++;
             }
-        }
-        
-        if (amountRoots == degree){
-            return index;
-        }
-        else {
-            return {};
-        }
+        }        
     }
-    return index;
-
+    if (amountRoots == degree){
+        return index;
+    }
+    else {
+        return {};
+    }
 }
 
 pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes, vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial){
@@ -213,12 +199,12 @@ pair<vector<short>, vector<short>> Decoder::ForneysAlgorithm(vector<short> error
     vector<short> errorLocations;
     vector<short> derivative = calc.PolyDerivative(errorLocatorPoly);
 
-    if (errorLocatorPolyRootsIndexes.empty()){
-        return make_pair(errorValues, errorLocations);
-    }
-    
     for (short i : errorLocatorPolyRootsIndexes){
-        errorValues.push_back(calc.Multiplication(928, calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), calc.EvaluatePolyWithNonZero(derivative, i))));
+        short div = calc.EvaluatePolyWithNonZero(derivative, i);
+        if (div==0){
+            return std::make_pair(std::vector<short>{}, std::vector<short>{});
+        }
+        errorValues.push_back(calc.Multiplication(928, calc.Division(calc.EvaluatePolyWithNonZero(errorEvaluatorPolynomial, i), div)));
         errorLocations.push_back((928 - i) % 928);
     }
     

@@ -9,6 +9,12 @@ using namespace std;
 
 int main(int argc, char *argv[]) {     
 
+    // enum block_types {
+    //     CORRECTED,
+    //     UNCORRECTABLE,
+    //     CORRECT
+    // };
+
     int n = 96; 
     int r = 32; 
     string symbolfile = "test/misdatos.ech"; 
@@ -80,6 +86,8 @@ int main(int argc, char *argv[]) {
     vector<vector<short>> parityCheckMatrix = deco.parityCheckMatrix();
     
     while (true) {
+
+        // block_types block_type;
         
         vector<short> receivedWord = deco.readBlockSymbolFile(sfile);
    
@@ -113,9 +121,13 @@ int main(int argc, char *argv[]) {
                     pair<vector<short>, vector<short>> error = deco.ForneysAlgorithm(rootsIndexes, errorLocatorPolynomial, errorEvaluatorPolynomial);
                     vector<short> errorValues = error.first;
                     vector<short> errorLocations = error.second;
-
-                    decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
-                    cont_bloques_corregidos++;
+                    if ((errorValues.empty() || (errorLocations.empty()))){
+                        cont_bloques_incorregibles++;
+                    }
+                    else{
+                        decodedWord = deco.Decode(receivedWord, errorLocations, errorValues);
+                        cont_bloques_corregidos++;
+                    }
                 }
                 else {
                     cont_bloques_incorregibles++;

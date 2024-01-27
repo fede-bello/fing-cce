@@ -19,7 +19,7 @@ short Calculator::Inverse(int num){
 short Calculator::Division(int num1, int num2){
     if (num2 == 0){
         cerr << "Error: Division by 0" << endl;
-        return 0;
+        return -1;
     }
     return Multiplication(num1,Inverse(num2));
 }
@@ -82,36 +82,34 @@ std::pair<std::vector<short>, std::vector<short>> Calculator::PolyDivision(vecto
         std::cerr << "Error: Division by zero!" << std::endl;
         return std::make_pair(quotient, remainder);
     }
-    else if (!numerator.empty()) {
-        int numDegree = numerator.size() - 1;
-        int denDegree = denominator.size() - 1;
-        remainder = numerator;
 
-        if (numDegree < denDegree) {
-            quotient.push_back(0);
-        }
-        else {
-            quotient.resize(numDegree - denDegree + 1, 0);
+    int numDegree = numerator.size() - 1;
+    int denDegree = denominator.size() - 1;
+    remainder = numerator;
 
-            for (int i = numDegree; i >= denDegree; --i) {
-                int term = Division(remainder[i], denominator[denDegree]);
+    if (numDegree < denDegree) {
+        quotient.push_back(0);
+        return std::make_pair(quotient, numerator);
+    }
 
-                quotient[i - denDegree] = term;
+    quotient.resize(numDegree - denDegree + 1, 0);
 
-                for (int j = 0; j <= denDegree; ++j) {
-                    remainder[i - j] = Subtract(remainder[i-j], Multiplication(term, denominator[denDegree - j]));
-                }
-            }
+    for (int i = numDegree; i >= denDegree; --i) {
+        int term = Division(remainder[i], denominator[denDegree]);
 
-            // Remove extra zeros
-            while (remainder.size()!=1 && remainder.back() == 0) {
-                remainder.pop_back();
-            }
+        quotient[i - denDegree] = term;
+
+        for (int j = 0; j <= denDegree; ++j) {
+            remainder[i - j] = Subtract(remainder[i-j], Multiplication(term, denominator[denDegree - j]));
         }
     }
-    
+
+    // Remove extra zeros
+    while (remainder.size()!=1 && remainder.back() == 0) {
+        remainder.pop_back();
+    }
+
     return std::make_pair(quotient, remainder);
-    
 }
 
 std::vector<short> Calculator::PolySubtraction(vector<short> poly1, vector<short> poly2) {
