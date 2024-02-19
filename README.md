@@ -1,6 +1,9 @@
 # Project Error Correcting Codes
 ------------------
 
+GitLab repository: https://gitlab.fing.edu.uy/federico.bello/laboratorio-cce
+
+
 ## Project Folder Structure
 
 * **doc:** Contains project background, requirements, code documentation, and the report.
