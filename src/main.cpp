@@ -125,11 +125,11 @@ int main(int argc, char *argv[]) {
     efile.close();
     auto end = chrono::high_resolution_clock::now();
     auto secondsDuration = chrono::duration_cast<chrono::seconds>(end - start);
-    cout << "Tiempo de ejecución: " << secondsDuration.count() << " segundos" << endl;
-    cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
-    cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
-    cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;
-    cout << "Cantidad de Bloques Totales: " << cont_bloques_total << endl;
+    cout << "Execution time: " << secondsDuration.count() << " seconds" << endl;
+    cout << "Corrected Blocks: " << cont_bloques_corregidos << endl;
+    cout << "Uncorrectable Blocks: " << cont_bloques_incorregibles << endl;
+    cout << "Correct Blocks: " << cont_bloques_correctos << endl;
+    cout << "Total Blocks: " << cont_bloques_total << endl;
 
     return 0;
 }
