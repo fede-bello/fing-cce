@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include "../utils/flags.cpp"
 #include <vector>
 #include <algorithm>  
 #include "../include/Decoder.h"
@@ -15,49 +16,13 @@ int main(int argc, char *argv[]) {
     //     UNCORRECTABLE,
     //     CORRECT
     // };
+    int n,r;
+    string symbolfile, erasfile, outputfilePath;
 
-    int n = 96; 
-    int r = 32; 
-    string symbolfile = "test/misdatos.ech"; 
-    string erasfile = "test/misdatos.eras"; 
+    if (!flags(n, r, symbolfile, erasfile, outputfilePath, argc, argv)) {
+        return 0;
+    }
     
-    if ((argc == 2) && (string(argv[1]) == "-h")){
-        cerr << "Usage of: rsdecode -n n -r r -s symbolfile -e erasfile:" << endl;
-        cerr << "Flags: " << endl;
-        cerr << "n:              block length (default: 96)" << endl;
-        cerr << "r:              code redundancy (default: 32)" << endl;
-        cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
-        cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-        cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
-        return 0; 
-    }
-
-    for (int i = 1; i < argc; ++i) {
-        string arg = argv[i];
-
-        if (arg == "-n" && i + 1 < argc) {
-            n = atoi(argv[i + 1]);
-            i++; 
-        } else if (arg == "-r" && i + 1 < argc) {
-            r = atoi(argv[i + 1]);
-            i++; 
-        } else if (arg == "-s" && i + 1 < argc) {
-            symbolfile = argv[i + 1];
-            i++; 
-        } else if (arg == "-e" && i + 1 < argc) {
-            erasfile = argv[i + 1];
-            i++; 
-        } else {
-            cerr << "Usage of: rsdecode -n n -r r -s symbolfile -e erasfile:" << endl;
-            cerr << "Flags: " << endl;
-            cerr << "n:              block length (default: 96)" << endl;
-            cerr << "r:              code redundancy (default: 32)" << endl;
-            cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
-            cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-            cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras" << endl;
-            return 1; 
-        }
-    }
     auto start = chrono::high_resolution_clock::now();
     Decoder deco = Decoder(n, r);
 
@@ -68,19 +33,19 @@ int main(int argc, char *argv[]) {
 
     ifstream sfile(symbolfile, ios::binary);
     if (!sfile.is_open()) {
-        cout << "Error reading from file " << symbolfile <<  endl;
+        cout << "Error reading the symbols file." << symbolfile <<  endl;
         return 0;
     }
 
     ifstream efile(erasfile, ios::binary);
     if (!efile.is_open()) {
-        cout << "Error reading from file " << erasfile <<  endl;
+        cout << "Error reading the erasure file." << erasfile <<  endl;
         return 0;
     }
 
-    ofstream outputFile("output.dat");  
+    ofstream outputFile(outputfilePath);  
     if (!outputFile.is_open()){
-        std::cerr << "Error al abrir el archivo de salida." << std::endl;
+        std::cerr << "Error opening output file." << std::endl;
         return 0;
     }
     
