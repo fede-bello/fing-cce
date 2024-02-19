@@ -6,7 +6,7 @@ using namespace std;
 bool flags(int &n, int &r, string &symbolfile, string &erasfile, string &outputfile, int argc, char *argv[]) {
     symbolfile = "test/misdatos.ech"; 
     erasfile = "test/misdatos.eras"; 
-    outputfile = "exp/output.dat";
+    outputfile = "output.dat";
     
     if (((argc == 2) && (string(argv[1]) == "-h")) || argc==1){
         cerr << "Usage of: rsdecode -n n -r r -s symbolfile -e erasfile -o outputfile:" << endl;
@@ -15,8 +15,8 @@ bool flags(int &n, int &r, string &symbolfile, string &erasfile, string &outputf
         cerr << "r:              code redundancy" << endl;
         cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
         cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-        cerr<< "outputfile:      file containing the decoded symbols (default: exp/output.dat)" << endl;
-        cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras -o exp/output.dat" << endl;
+        cerr<< "outputfile:      file containing the decoded symbols (default: output.dat)" << endl;
+        cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras -o output.dat" << endl;
         return false; 
     }
 
@@ -50,8 +50,8 @@ bool flags(int &n, int &r, string &symbolfile, string &erasfile, string &outputf
             cerr << "r:              code redundancy (default: 32)" << endl;
             cerr << "symbolfile:     file containing the received symbols (default: test/misdatos.ech)" << endl;
             cerr << "erasfile:       file containing the erasure positions (default: test/misdatos.eras)" << endl;
-            cerr<< "outputfile:      file containing the decoded symbols (default: exp/output.dat)" << endl;
-            cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras -o exp/output.dat" << endl;
+            cerr<< "outputfile:      file containing the decoded symbols (default: output.dat)" << endl;
+            cerr<< "Example: rsdecode -n 96 -r 32 -s test/misdatos.ech -e test/misdatos.eras -o output.dat" << endl;
             return false; 
         }
     }
