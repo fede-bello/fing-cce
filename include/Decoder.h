@@ -21,17 +21,17 @@ class Decoder{
         
         int cantBloquesLeidos;
 
-        string symbolfile, erasfile;
-
         vector<short> xr;
 
-        vector<short> readBlock(ifstream & symbolfile, const int n);
+        Calculator calc = Calculator(q);
 
-        vector<short> findIndexErasures(ifstream & erasfile, const int n);
+        vector<short> readBlock(ifstream & symbolfile, const int &n);
+
+        vector<short> findIndexErasures(ifstream & erasfile, const int &n);
 
     public:
         
-        Decoder(int n, int r, string symbolfile, string erasfile);
+        Decoder(const int &n, const int &r);
 
         void nextBlock();
 
@@ -43,23 +43,24 @@ class Decoder{
 
         vector<vector<short>> parityCheckMatrix();
 
-        vector<short> calculateSyndromePolynomial(vector<short> symbols, vector<vector<short>> H);
+        vector<short> calculateSyndromePolynomial(const vector<short> &symbols,const vector<vector<short>> &H);
 
-        vector<short> calculateErasureLocatorPolynomial(vector<short> indexErasures);
+        vector<short> calculateErasureLocatorPolynomial(const vector<short> &indexErasures);
 
         bool isUncorrectable(vector<short> indexErasures);
 
-        vector<short> calculateModifiedSyndromePolynomial(vector<short> syndromePolynomial, vector<short> erasureLocatorPolynomial);
+        vector<short> calculateModifiedSyndromePolynomial(const vector<short> &syndromePolynomial, const vector<short> &erasureLocatorPolynomial);
 
-        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(vector<short> poly1, vector<short> poly2);
+        pair<vector<short>, vector<short>> extendedEuclideanAlgorithm(const vector<short> &poly1,const vector<short> &poly2);
 
-        vector<short> recalculateErrorLocatorPolynomial(vector<short> erasureLocatorPoly, vector<short> calculateErrorLocatorPoly);
+        vector<short> recalculateErrorLocatorPolynomial(const vector<short> &erasureLocatorPoly, const vector<short> &calculateErrorLocatorPoly);
 
-        vector<short> ChienSearchNonZero(vector<short> errorLocatorPoly);
+        vector<short> ChienSearchNonZero(const vector<short> &errorLocatorPoly);
         
-        pair<vector<short>, vector<short>> ForneysAlgorithm(vector<short> errorLocatorPolyRootsIndexes,vector<short> errorLocatorPoly, vector<short> errorEvaluatorPolynomial);
+        pair<vector<short>, vector<short>> ForneysAlgorithm(const vector<short> &errorLocatorPolyRootsIndexes,const vector<short> &errorLocatorPoly,const vector<short> &errorEvaluatorPolynomial);
 
-        vector<short> Decode(vector<short> receivedWord, vector<short> errorLocations, vector<short> errorValues);
+        vector<short> Decode(const vector<short> &receivedWord, const vector<short> &errorLocations, const vector<short> &errorValues);
+
 
 };
 

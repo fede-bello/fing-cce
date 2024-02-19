@@ -1,24 +1,50 @@
-# C++ Example Project Structure
+# Project Error Correcting Codes
 ------------------
 
-Build Status: ![Build Status](https://travis-ci.org/erayaydin/cpp-boilerplate.svg?branch=master)
+## Project Folder Structure
 
-## Project Folder Tree
+* **doc:** Contains project background, requirements, code documentation, and the report.
+* **include:** Holds all project header files.
+* **src:** Contains the application's source files.
+* **test:** Includes all test code files and intermediate results.
+* **exp:** Holds experiment results.
+* **utils:** Contains extra executable files or auxiliary functions.
 
-* **bin:** The output executables go here, both for app and for any tests and spikes.
-* **build:** This folder contains all object files, and is removed on a `clean`
-* **doc:** Any notes, documentation lins
-* **include:** All project header files. All necessary third-party header files that do not exists under `/usr/local/include` are also placed here.
-* **lib:** Any libs that get compiled by project, third party or any need in development.
-* **spike:** Smaller classes or files to test technologies or ideas, and keep them around for future reference.
-* **src:** Application's source files
-* **test:** All test code files
+## Compilation and Cleanup
 
-## Makefile
+Execute every command in the parent directory, i.e., /laboratorio-cce/
 
-* **Header:** Application name, author, readme, website, todo and fix notes.
-* **Variables:** Main compiler, directory names, test application name
-* **Options:** Extension, flags, lib linking
-* **Clean:** Build directory and application executable clean.
-* **Tester:** Test file compiling
-* **Example:** Example for a spike
+To clean the compilation:
+```
+make clean
+```
+
+To compile:
+```
+make
+```
+
+
+All options for the build are available for modification in the Makefile.
+
+## Tests
+
+The repository comes with two default test scripts: `./test/testingR.sh` and `./test/testingE.sh`. These scripts test the error probability of the block by changing the amount of redundancy and testing erasures, respectively. Both tests save results into the exp directory, where the results are already loaded. To test personalized data, the pipeline would be:
+
+```
+./utils/eechannel -q 929 -n <code_dimension> -R <amount_blocks> -s <seed> test/misdatos.dat 
+./utils/rsencode -q 929 -n <code_length> -r <redundancy> test/misdatos.dat test/misdatos.rse
+./utils/eechannel -q 929 -n <code_length> -e <error_probability> -b <erasure_probability> -B <erasure_length> -s <seed> test/misdatos.rse
+./rsdecode -n <code_length> -r <redundancy> 
+```
+
+This creates random data and saves it in `test/misdatos.dat`, then encodes that data and saves it in `test/misdatos.rse`, simulates a channel, and finally attempts decoding. To analyze the results:
+
+```
+./utils/diffblock -q 929 -n <code_dimension> test/misdatos.dat output.dat 
+```
+
+
+Try running `./rsdecode` without any arguments to see available options and more information.
+
+

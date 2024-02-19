@@ -1,8 +1,12 @@
+utils/*.rse
+utiles/*.dat
+utils/*.eras
+utils/*.ech
+test/*.rse
 test/*.dat
 test/*.eras
-test/*.rse
 test/*.ech
-test/*.dat
+test/*.txt
 testing.sh
-*.dat
-rsdecode
+*.rsd
+test/*.rsd

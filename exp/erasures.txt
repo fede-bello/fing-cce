@@ -1,0 +1,263 @@
+Tiempo de ejecución: 70 segundos
+Cantidad de Bloques Corregidos: 495196
+Cantidad de Bloques Incorregibles: 12
+Cantidad de Bloques Correctos: 504792
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:       1351  Symbols:        278  Blocks:         13    >T:     13 
+Error rates  Bits:  2.111e-06  Symbols:  4.344e-06  Blocks:  1.300e-05
+----------------------
+Tiempo de ejecución: 77 segundos
+Cantidad de Bloques Corregidos: 656760
+Cantidad de Bloques Incorregibles: 77
+Cantidad de Bloques Correctos: 343163
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:       8226  Symbols:       1701  Blocks:         79    >T:     79 
+Error rates  Bits:  1.285e-05  Symbols:  2.658e-05  Blocks:  7.900e-05
+----------------------
+Tiempo de ejecución: 103 segundos
+Cantidad de Bloques Corregidos: 945411
+Cantidad de Bloques Incorregibles: 6252
+Cantidad de Bloques Correctos: 48337
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:     657962  Symbols:     135510  Blocks:       6485    >T:   6485 
+Error rates  Bits:  1.028e-03  Symbols:  2.117e-03  Blocks:  6.485e-03
+----------------------
+Tiempo de ejecución: 177 segundos
+Cantidad de Bloques Corregidos: 904557
+Cantidad de Bloques Incorregibles: 95402
+Cantidad de Bloques Correctos: 41
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   10194410  Symbols:    2094818  Blocks:      98669    >T:  98669 
+Error rates  Bits:  1.593e-02  Symbols:  3.273e-02  Blocks:  9.867e-02
+----------------------
+Tiempo de ejecución: 247 segundos
+Cantidad de Bloques Corregidos: 5406
+Cantidad de Bloques Incorregibles: 994594
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  101521384  Symbols:   20410837  Blocks:     998204    >T: 998204 
+Error rates  Bits:  1.586e-01  Symbols:  3.189e-01  Blocks:  9.982e-01
+----------------------
+Tiempo de ejecución: 243 segundos
+Cantidad de Bloques Corregidos: 3814
+Cantidad de Bloques Incorregibles: 996186
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  194740855  Symbols:   39097946  Blocks:    1000000    >T: 1000000 
+Error rates  Bits:  3.043e-01  Symbols:  6.109e-01  Blocks:  1.000e+00
+----------------------
+Tiempo de ejecución: 75 segundos
+Cantidad de Bloques Corregidos: 494468
+Cantidad de Bloques Incorregibles: 435
+Cantidad de Bloques Correctos: 505097
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:      90833  Symbols:      18559  Blocks:        798    >T:    798 
+Error rates  Bits:  1.419e-04  Symbols:  2.900e-04  Blocks:  7.980e-04
+----------------------
+Tiempo de ejecución: 81 segundos
+Cantidad de Bloques Corregidos: 655471
+Cantidad de Bloques Incorregibles: 1670
+Cantidad de Bloques Correctos: 342859
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:     353724  Symbols:      72036  Blocks:       3160    >T:   3160 
+Error rates  Bits:  5.527e-04  Symbols:  1.126e-03  Blocks:  3.160e-03
+----------------------
+Tiempo de ejecución: 107 segundos
+Cantidad de Bloques Corregidos: 933832
+Cantidad de Bloques Incorregibles: 17888
+Cantidad de Bloques Correctos: 48280
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:    3800115  Symbols:     774747  Blocks:      33538    >T:  33538 
+Error rates  Bits:  5.938e-03  Symbols:  1.211e-02  Blocks:  3.354e-02
+----------------------
+Tiempo de ejecución: 181 segundos
+Cantidad de Bloques Corregidos: 935315
+Cantidad de Bloques Incorregibles: 64657
+Cantidad de Bloques Correctos: 28
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   12851713  Symbols:    2614281  Blocks:     110378    >T: 110378 
+Error rates  Bits:  2.008e-02  Symbols:  4.085e-02  Blocks:  1.104e-01
+----------------------
+Tiempo de ejecución: 245 segundos
+Cantidad de Bloques Corregidos: 48833
+Cantidad de Bloques Incorregibles: 951167
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  102759617  Symbols:   20636670  Blocks:     998166    >T: 998166 
+Error rates  Bits:  1.606e-01  Symbols:  3.224e-01  Blocks:  9.982e-01
+----------------------
+Tiempo de ejecución: 248 segundos
+Cantidad de Bloques Corregidos: 46824
+Cantidad de Bloques Incorregibles: 953176
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  195524970  Symbols:   39231851  Blocks:    1000000    >T: 1000000 
+Error rates  Bits:  3.055e-01  Symbols:  6.130e-01  Blocks:  1.000e+00
+----------------------
+Tiempo de ejecución: 80 segundos
+Cantidad de Bloques Corregidos: 495362
+Cantidad de Bloques Incorregibles: 0
+Cantidad de Bloques Correctos: 504638
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:    3965664  Symbols:     794532  Blocks:      31905    >T:  31905 
+Error rates  Bits:  6.196e-03  Symbols:  1.241e-02  Blocks:  3.191e-02
+----------------------
+Tiempo de ejecución: 86 segundos
+Cantidad de Bloques Corregidos: 657106
+Cantidad de Bloques Incorregibles: 0
+Cantidad de Bloques Correctos: 342894
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:    5891923  Symbols:    1180679  Blocks:      47035    >T:  47035 
+Error rates  Bits:  9.206e-03  Symbols:  1.845e-02  Blocks:  4.704e-02
+----------------------
+Tiempo de ejecución: 110 segundos
+Cantidad de Bloques Corregidos: 951824
+Cantidad de Bloques Incorregibles: 0
+Cantidad de Bloques Correctos: 48176
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   11034984  Symbols:    2211748  Blocks:      86298    >T:  86298 
+Error rates  Bits:  1.724e-02  Symbols:  3.456e-02  Blocks:  8.630e-02
+----------------------
+Tiempo de ejecución: 182 segundos
+Cantidad de Bloques Corregidos: 987441
+Cantidad de Bloques Incorregibles: 12517
+Cantidad de Bloques Correctos: 42
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   14835719  Symbols:    2973726  Blocks:     112604    >T: 112604 
+Error rates  Bits:  2.318e-02  Symbols:  4.646e-02  Blocks:  1.126e-01
+----------------------
+Tiempo de ejecución: 248 segundos
+Cantidad de Bloques Corregidos: 101884
+Cantidad de Bloques Incorregibles: 898116
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  104177189  Symbols:   20881252  Blocks:     998107    >T: 998107 
+Error rates  Bits:  1.628e-01  Symbols:  3.263e-01  Blocks:  9.981e-01
+----------------------
+Tiempo de ejecución: 246 segundos
+Cantidad de Bloques Corregidos: 99918
+Cantidad de Bloques Incorregibles: 900082
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  196406055  Symbols:   39368827  Blocks:    1000000    >T: 1000000 
+Error rates  Bits:  3.069e-01  Symbols:  6.151e-01  Blocks:  1.000e+00
+----------------------
+Tiempo de ejecución: 37 segundos
+Cantidad de Bloques Corregidos: 394994
+Cantidad de Bloques Incorregibles: 100457
+Cantidad de Bloques Correctos: 504549
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   12241358  Symbols:    2541664  Blocks:     100457    >T: 100457 
+Error rates  Bits:  1.913e-02  Symbols:  3.971e-02  Blocks:  1.005e-01
+----------------------
+Tiempo de ejecución: 43 segundos
+Cantidad de Bloques Corregidos: 556665
+Cantidad de Bloques Incorregibles: 100410
+Cantidad de Bloques Correctos: 342925
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   12345349  Symbols:    2562698  Blocks:     100410    >T: 100410 
+Error rates  Bits:  1.929e-02  Symbols:  4.004e-02  Blocks:  1.004e-01
+----------------------
+Tiempo de ejecución: 67 segundos
+Cantidad de Bloques Corregidos: 851189
+Cantidad de Bloques Incorregibles: 100511
+Cantidad de Bloques Correctos: 48300
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   12715126  Symbols:    2636335  Blocks:     100511    >T: 100511 
+Error rates  Bits:  1.987e-02  Symbols:  4.119e-02  Blocks:  1.005e-01
+----------------------
+Tiempo de ejecución: 141 segundos
+Cantidad de Bloques Corregidos: 887181
+Cantidad de Bloques Incorregibles: 112782
+Cantidad de Bloques Correctos: 37
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:   14809630  Symbols:    3055952  Blocks:     112782    >T: 112782 
+Error rates  Bits:  2.314e-02  Symbols:  4.775e-02  Blocks:  1.128e-01
+----------------------
+Tiempo de ejecución: 205 segundos
+Cantidad de Bloques Corregidos: 1890
+Cantidad de Bloques Incorregibles: 998110
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  104042072  Symbols:   20943106  Blocks:     998110    >T: 998110 
+Error rates  Bits:  1.626e-01  Symbols:  3.272e-01  Blocks:  9.981e-01
+----------------------
+Tiempo de ejecución: 206 segundos
+Cantidad de Bloques Corregidos: 0
+Cantidad de Bloques Incorregibles: 1000000
+Cantidad de Bloques Correctos: 0
+Cantidad de Bloques Totales: 1000000
+File 1: test/misdatos.dat  File 2: output.dat
+Bits/symbol: 10  Block length: 64  Threshold: 0
+Total symb: 64000000  Blks: 1000000
+Error counts Bits:  196126810  Symbols:   39403563  Blocks:    1000000    >T: 1000000 
+Error rates  Bits:  3.064e-01  Symbols:  6.157e-01  Blocks:  1.000e+00

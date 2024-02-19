@@ -1,12 +1,8 @@
 #
-# [Application Name]
+# [Error correcting codes Project]
 #
-# Author  : name <email>
+# Author  : Federico Bello < federico.bello@fing.edu.uy > / Rodrigo Torrado < rodrigo.torrado@fing.edu.uy > 
 # Readme  : README.md
-# Website : http://website.com
-# TODO    : A todo note example
-# Fix     : A fix note example
-#
 
 CC := g++ -O3 # Main compiler
 SRCDIR := src # Source Directory

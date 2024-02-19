@@ -4,6 +4,7 @@
 #include <algorithm>  
 #include "../include/Decoder.h"
 #include "../include/Calculator.h"
+#include <chrono>
 
 using namespace std;
 
@@ -57,8 +58,8 @@ int main(int argc, char *argv[]) {
             return 1; 
         }
     }
-
-    Decoder deco = Decoder(n, r, symbolfile, erasfile);
+    auto start = chrono::high_resolution_clock::now();
+    Decoder deco = Decoder(n, r);
 
     int cont_bloques_total = 0;
     int cont_bloques_corregidos = 0;
@@ -86,8 +87,6 @@ int main(int argc, char *argv[]) {
     vector<vector<short>> parityCheckMatrix = deco.parityCheckMatrix();
     
     while (true) {
-
-        // block_types block_type;
         
         vector<short> receivedWord = deco.readBlockSymbolFile(sfile);
    
@@ -104,7 +103,6 @@ int main(int argc, char *argv[]) {
             vector<short> syndromePolynomial = deco.calculateSyndromePolynomial(receivedWord, parityCheckMatrix); 
         
             if (!syndromePolynomial.empty()){
-                
                 vector<short> erasureLocatorPolynomial = deco.calculateErasureLocatorPolynomial(indexErasures); 
 
                 vector<short> modifiedSyndromePolynomial = deco.calculateModifiedSyndromePolynomial(syndromePolynomial, erasureLocatorPolynomial); 
@@ -160,7 +158,9 @@ int main(int argc, char *argv[]) {
     sfile.close();
 
     efile.close();
-    
+    auto end = chrono::high_resolution_clock::now();
+    auto secondsDuration = chrono::duration_cast<chrono::seconds>(end - start);
+    cout << "Tiempo de ejecución: " << secondsDuration.count() << " segundos" << endl;
     cout << "Cantidad de Bloques Corregidos: " << cont_bloques_corregidos << endl;
     cout << "Cantidad de Bloques Incorregibles: " << cont_bloques_incorregibles << endl;
     cout << "Cantidad de Bloques Correctos: " << cont_bloques_correctos << endl;

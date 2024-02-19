@@ -2,8 +2,8 @@
 #include <string>
 #include <fstream>
 #include <vector>
-#include <tuple>
 #include "gf929tables.h"
+
 using namespace std; 
 #ifndef Calc
 #define Calc
@@ -29,6 +29,7 @@ class Calculator{
 
         vector<short> PolyMultiplication(vector<short> poly1, vector<short> poly2);
 
+
         short EvaluatePolyWithNonZero(vector<short> poly, short i);
 
         vector<short> PolyDerivative(vector<short> poly);
@@ -36,8 +37,7 @@ class Calculator{
         // first entry is the quotient and the second entry is the remainder
         pair<vector<short>, vector<short>> PolyDivision(vector<short> dividend, vector<short> divisor);
 
-        vector<short> PolySubtraction(vector<short> poly1, vector<short> poly2);
-        
+        vector<short> PolySubtraction(vector<short> poly1, vector<short> poly2);      
 
 };
 
