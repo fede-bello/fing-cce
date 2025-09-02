@@ -15,7 +15,7 @@ This project implements a decoder for one of the shortened Reed–Solomon (RS) c
 - **src:** Contains the application's source files.
 - **test:** Includes all test code files and intermediate results.
 - **exp:** Holds experiment results.
-- **utils:** Contains extra executable files or auxiliary functions.
+- **utils:** Contains extra executable files or auxiliary functions. They are zipped due to size constraints, so unzip them before using them.
 
 ## Compilation and Cleanup
 
